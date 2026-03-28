@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "folder": "windows/magic",
+      "defaultPosition": { "x": 1060, "y": 160, "width": 320, "height": 420 },
+      "defaultOpen": true
     }
   ]
 }

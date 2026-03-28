@@ -120,6 +120,7 @@ body {
 .rfo-window {
   position: absolute;
   display: none;
+  opacity: 0.3;
 }
 
 .rfo-window.open {

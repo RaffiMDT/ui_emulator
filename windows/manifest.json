@@ -64,6 +64,13 @@
       "defaultOpen": false
     },
     {
+      "id": "new-abilities",
+      "name": "New Abilities",
+      "folder": "windows/new-abilities",
+      "defaultPosition": { "x": 1060, "y": 160, "width": 320, "height": 420 },
+      "defaultOpen": true
+    },
+    {
       "id": "example-window",
       "name": "Example Window",
       "folder": "windows/example-window",

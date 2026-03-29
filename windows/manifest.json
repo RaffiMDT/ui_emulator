@@ -64,6 +64,13 @@
       "defaultOpen": false
     },
     {
+      "id": "bank",
+      "name": "Bank",
+      "folder": "windows/bank",
+      "defaultPosition": { "x": 200, "y": 150, "width": 340, "height": 380 },
+      "defaultOpen": false
+    },
+    {
       "id": "example-window",
       "name": "Example Window",
       "folder": "windows/example-window",

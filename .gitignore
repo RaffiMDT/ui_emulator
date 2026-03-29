@@ -4,3 +4,10 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+node_modules/
+package-lock.json
+server.log
+fullpage_screenshot.png
+bank_screenshot.png
+verify_bank.js

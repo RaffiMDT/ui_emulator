@@ -1,0 +1,92 @@
+.bank-container {
+  display: flex; flex-direction: column; height: 100%;
+  font-family: 'Rajdhani', sans-serif; color: #c8d6e5;
+  background: rgba(8, 12, 16, 0.4); backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+/* Header */
+.bank-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px;
+  background: rgba(8,12,16,0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+}
+.bank-title {
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #8a9ba8;
+}
+.bank-close {
+  background: none; border: none; color: #8a9ba8; cursor: pointer;
+  font-size: 14px; padding: 0 2px; line-height: 1;
+}
+.bank-close:hover { color: #ff2a55; }
+
+/* Toolbar */
+.bank-toolbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px;
+  background: rgba(8,12,16,0.6);
+  border-bottom: 1px solid rgba(0,229,255,0.08);
+}
+.bank-tabs { display: flex; gap: 2px; }
+.bank-tab {
+  background: none; border: none; color: #556;
+  font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; padding: 3px 8px; cursor: pointer;
+  transition: color .2s, background .2s;
+}
+.bank-tab:hover { color: #8a9ba8; }
+.bank-tab.active {
+  color: #00e5ff; background: rgba(0,229,255,0.06);
+}
+.bank-search {
+  flex: 1; min-width: 60px;
+  background: rgba(0,229,255,0.04); border: 1px solid rgba(0,229,255,0.1);
+  color: #c8d6e5; font-family: 'Rajdhani', sans-serif; font-size: 12px;
+  padding: 3px 8px; outline: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+.bank-search:focus {
+  border-color: rgba(0,229,255,0.3);
+}
+
+/* Grid */
+.bank-grid {
+  flex: 1; overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 42px);
+  grid-auto-rows: 42px;
+  gap: 4px;
+  padding: 8px;
+  justify-content: center;
+}
+
+/* Cell */
+.bank-cell {
+  width: 42px; height: 42px;
+  background: rgba(0,229,255,0.03);
+  border: 1px solid rgba(0,229,255,0.08);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  transition: border-color .2s, background .2s;
+}
+.bank-cell:hover {
+  border-color: rgba(0,229,255,0.25);
+}
+.bank-cell.has {
+  background: rgba(0,229,255,0.08);
+  border-color: rgba(0,229,255,0.2);
+}
+.bank-cell-inner {
+  width: 100%; height: 100%;
+}
+
+/* Footer */
+.bank-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 12px;
+  background: rgba(8,12,16,0.6);
+  border-top: 1px solid rgba(0,229,255,0.08);
+  font-size: 11px; letter-spacing: 1px; color: #556;
+}
+.bank-count { font-weight: 600; }
+.bank-gold { color: #ffcc00; font-weight: 700; }

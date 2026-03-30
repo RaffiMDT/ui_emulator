@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "quest",
+      "name": "Quest",
+      "folder": "windows/quest",
+      "defaultPosition": { "x": 200, "y": 150, "width": 480, "height": 450 },
+      "defaultOpen": false
     }
   ]
 }

@@ -86,6 +86,39 @@
 .eq-amu1   { right: 66px; top: 66px; }
 .eq-amu2   { right: 66px; top: 120px; }
 
+/* Details Toggle Button */
+.char-details-toggle-container {
+  padding: 4px 12px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(0,229,255,0.08);
+}
+.char-details-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: rgba(0,229,255,0.05);
+  border: 1px solid rgba(0,229,255,0.15);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all .2s;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+.char-details-toggle:hover, .char-details-toggle.active {
+  background: rgba(0,229,255,0.12);
+  border-color: rgba(0,229,255,0.4);
+}
+.char-details-toggle .toggle-text {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #00e5ff;
+}
+.char-details-toggle .toggle-icon {
+  font-size: 8px; color: #00e5ff; transition: transform .2s;
+}
+.char-details-toggle.active .toggle-icon {
+  transform: rotate(90deg);
+}
+
 /* Stats grid */
 .char-stats {
   display: grid;

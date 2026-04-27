@@ -44,5 +44,36 @@ export default {
     container.querySelector('.char-close')?.addEventListener('click', () => {
       import('../../js/core/window-manager.js').then(m => m.windowManager.close('character'));
     });
+
+    // Details toggle
+    const toggleBtn = container.querySelector('.char-details-toggle');
+    if (toggleBtn) {
+      import('../../js/core/window-manager.js').then(m => {
+        const winMgr = m.windowManager;
+
+        // Listen to window manager events to keep the button state in sync
+        winMgr.on('window:opened', (e) => {
+          if (e.detail.id === 'character-details') {
+            toggleBtn.classList.add('active');
+          }
+        });
+
+        winMgr.on('window:closed', (e) => {
+          if (e.detail.id === 'character-details') {
+            toggleBtn.classList.remove('active');
+          }
+        });
+
+        // Handle click
+        toggleBtn.addEventListener('click', () => {
+          winMgr.toggle('character-details');
+        });
+
+        // Initial state sync
+        if (winMgr.isOpen('character-details')) {
+          toggleBtn.classList.add('active');
+        }
+      });
+    }
   },
 };

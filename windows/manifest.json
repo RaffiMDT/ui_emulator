@@ -57,6 +57,13 @@
       "defaultOpen": false
     },
     {
+      "id": "character-details",
+      "name": "Character Details",
+      "folder": "windows/character-details",
+      "defaultPosition": { "x": 740, "y": 130, "width": 300, "height": 480 },
+      "defaultOpen": false
+    },
+    {
       "id": "abilities",
       "name": "Abilities",
       "folder": "windows/abilities",

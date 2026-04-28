@@ -39,44 +39,62 @@
       <div class="eq-slot eq-amu2" title="Amulet 2"><span>AMU</span></div>
     </div>
 
+    <!-- Open Stats Button -->
+    <div class="char-open-stats-container">
+      <button class="char-btn-open-stats" title="Open Detailed Stats">
+        <span>DETAILED STATS</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mastery bars / Resource Bars -->
+    <div class="char-mastery" data-export="char-mastery">
+      <div class="mastery-row" data-export="char-resource-hp">
+        <span class="mastery-label">HP</span>
+        <div class="mastery-track"><div class="mastery-fill fill-hp" style="width:92%"></div></div>
+        <span class="mastery-rank">32584</span>
+      </div>
+      <div class="mastery-row" data-export="char-resource-fp">
+        <span class="mastery-label">FP</span>
+        <div class="mastery-track"><div class="mastery-fill fill-fp" style="width:78%"></div></div>
+        <span class="mastery-rank">3236</span>
+      </div>
+      <div class="mastery-row" data-export="char-resource-sp">
+        <span class="mastery-label">SP</span>
+        <div class="mastery-track"><div class="mastery-fill fill-sp" style="width:85%"></div></div>
+        <span class="mastery-rank">2080</span>
+      </div>
+      <div class="mastery-row" data-export="char-resource-def">
+        <span class="mastery-label">DEF</span>
+        <div class="mastery-track"><div class="mastery-fill fill-def" style="width:100%"></div></div>
+        <span class="mastery-rank">54897</span>
+      </div>
+    </div>
+
     <!-- Stats grid -->
     <div class="char-stats" data-export="char-stats">
       <div class="stat-box" data-export="char-stat-atk">
         <span class="stat-label">ATTACK</span><span class="stat-val">2,450</span>
       </div>
-      <div class="stat-box" data-export="char-stat-def">
+      <div class="stat-box" data-export="char-stat-defense">
         <span class="stat-label">DEFENSE</span><span class="stat-val">1,820</span>
       </div>
-      <div class="stat-box" data-export="char-stat-range">
-        <span class="stat-label">RANGE</span><span class="stat-val">180</span>
+      <div class="stat-box" data-export="char-stat-def">
+        <span class="stat-label">DEF</span><span class="stat-val">54,897</span>
       </div>
-      <div class="stat-box" data-export="char-stat-hp">
-        <span class="stat-label">MAX HP</span><span class="stat-val">15,200</span>
+      <div class="stat-box" data-export="char-stat-dodge">
+        <span class="stat-label">DODGE</span><span class="stat-val">120</span>
       </div>
     </div>
+  </div>
 
-    <!-- Mastery bars -->
-    <div class="char-mastery" data-export="char-mastery">
-      <div class="mastery-row" data-export="char-mastery-melee">
-        <span class="mastery-label">MELEE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:92%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-range">
-        <span class="mastery-label">RANGE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:78%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-def">
-        <span class="mastery-label">DEFENSE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:85%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-shield">
-        <span class="mastery-label">SHIELD</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:60%"></div></div>
-        <span class="mastery-rank">PT</span>
-      </div>
-    </div>
+  <div class="resize-indicator">
+    <svg viewBox="0 0 10 10" fill="none" stroke="#00e5ff" stroke-width="1.5">
+      <path d="M10,0 L10,10 L0,10" />
+    </svg>
   </div>
 </div>

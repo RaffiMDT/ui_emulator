@@ -22,14 +22,14 @@ export default {
     { selector: '[data-export="char-silhouette"]', name: 'silhouette', label: 'Silhouette' },
     { selector: '[data-export="char-stats"]', name: 'stats', label: 'Stats Panel' },
     { selector: '[data-export="char-stat-atk"]', name: 'stat-atk', label: 'Attack Stat' },
-    { selector: '[data-export="char-stat-def"]', name: 'stat-def', label: 'Defense Stat' },
-    { selector: '[data-export="char-stat-range"]', name: 'stat-range', label: 'Range Stat' },
-    { selector: '[data-export="char-stat-hp"]', name: 'stat-hp', label: 'Max HP Stat' },
-    { selector: '[data-export="char-mastery"]', name: 'mastery', label: 'Mastery Bars' },
-    { selector: '[data-export="char-mastery-melee"]', name: 'mastery-melee', label: 'Melee Mastery' },
-    { selector: '[data-export="char-mastery-range"]', name: 'mastery-range', label: 'Range Mastery' },
-    { selector: '[data-export="char-mastery-def"]', name: 'mastery-def', label: 'Defense Mastery' },
-    { selector: '[data-export="char-mastery-shield"]', name: 'mastery-shield', label: 'Shield Mastery' },
+    { selector: '[data-export="char-stat-defense"]', name: 'stat-defense', label: 'Defense Stat' },
+    { selector: '[data-export="char-stat-def"]', name: 'stat-def', label: 'DEF Stat' },
+    { selector: '[data-export="char-stat-dodge"]', name: 'stat-dodge', label: 'Dodge Stat' },
+    { selector: '[data-export="char-mastery"]', name: 'mastery', label: 'Resource Bars' },
+    { selector: '[data-export="char-resource-hp"]', name: 'resource-hp', label: 'HP Bar' },
+    { selector: '[data-export="char-resource-fp"]', name: 'resource-fp', label: 'FP Bar' },
+    { selector: '[data-export="char-resource-sp"]', name: 'resource-sp', label: 'SP Bar' },
+    { selector: '[data-export="char-resource-def"]', name: 'resource-def', label: 'DEF Bar' },
   ],
   init(container) {
     // Tab switching
@@ -43,6 +43,37 @@ export default {
 
     container.querySelector('.char-close')?.addEventListener('click', () => {
       import('../../js/core/window-manager.js').then(m => m.windowManager.close('character'));
+    });
+
+    // Open detailed stats
+    const openStatsBtn = container.querySelector('.char-btn-open-stats');
+    openStatsBtn?.addEventListener('click', () => {
+      import('../../js/core/window-manager.js').then(m => {
+        const statsOpen = m.windowManager.isOpen('character-stats');
+        if (statsOpen) {
+          m.windowManager.close('character-stats');
+        } else {
+          m.windowManager.open('character-stats');
+        }
+      });
+    });
+
+    // Sync button state
+    const syncBtnState = (e) => {
+      if (!openStatsBtn) return;
+      if (e.detail.id === 'character-stats') {
+        if (e.type === 'window:opened') openStatsBtn.classList.add('active');
+        if (e.type === 'window:closed') openStatsBtn.classList.remove('active');
+      }
+    };
+    window.addEventListener('window:opened', syncBtnState);
+    window.addEventListener('window:closed', syncBtnState);
+
+    // Initial check
+    import('../../js/core/window-manager.js').then(m => {
+      if (openStatsBtn && m.windowManager.isOpen('character-stats')) {
+        openStatsBtn.classList.add('active');
+      }
     });
   },
 };

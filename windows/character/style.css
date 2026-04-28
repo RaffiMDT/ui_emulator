@@ -86,6 +86,48 @@
 .eq-amu1   { right: 66px; top: 66px; }
 .eq-amu2   { right: 66px; top: 120px; }
 
+/* Open Stats Button */
+.char-open-stats-container {
+  padding: 0 12px;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+.char-btn-open-stats {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0,229,255,0.06);
+  border: 1px solid rgba(0,229,255,0.15);
+  color: #8a9ba8;
+  padding: 6px 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .2s;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+.char-btn-open-stats svg {
+  width: 12px; height: 12px;
+  opacity: 0.6;
+}
+.char-btn-open-stats:hover {
+  background: rgba(0,229,255,0.12);
+  border-color: rgba(0,229,255,0.3);
+  color: #00e5ff;
+}
+.char-btn-open-stats.active {
+  background: rgba(0,229,255,0.15);
+  border-color: rgba(0,229,255,0.5);
+  color: #00e5ff;
+}
+.char-btn-open-stats.active svg {
+  opacity: 1;
+}
+
 /* Stats grid */
 .char-stats {
   display: grid;
@@ -122,15 +164,33 @@
 }
 .mastery-track {
   flex: 1; height: 6px;
-  background: rgba(0,229,255,0.06);
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
   overflow: hidden;
 }
 .mastery-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00e5ff, rgba(0,229,255,0.4));
   transition: width .3s;
 }
+/* Resource bar specific colors */
+.fill-hp { background: linear-gradient(90deg, #ff2a55, #a30022); }
+.fill-fp { background: linear-gradient(90deg, #00e5ff, #007a88); }
+.fill-sp { background: linear-gradient(90deg, #ffcc00, #b28f00); }
+.fill-def { background: linear-gradient(90deg, #b0bec5, #607d8b); }
+
 .mastery-rank {
-  font-size: 11px; font-weight: 700; color: #ffcc00;
-  width: 24px; text-align: right; flex-shrink: 0;
+  font-size: 11px; font-weight: 700; color: #e8e8e8;
+  width: 38px; text-align: right; flex-shrink: 0;
+  font-family: 'Jura', sans-serif;
+}
+
+/* Resize Indicator */
+.resize-indicator {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.5;
 }

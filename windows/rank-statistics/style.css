@@ -1,0 +1,205 @@
+.rank-container {
+  display: flex; flex-direction: column; height: 100%;
+  font-family: 'Rajdhani', sans-serif; color: #c8d6e5;
+  background: rgba(8,12,16,0.92); backdrop-filter: blur(8px);
+  position: relative;
+}
+
+/* Create the slanted background by using a pseudo-element behind the content */
+.rank-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: inherit;
+  backdrop-filter: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  z-index: -1;
+}
+
+/* Header matching the general style */
+.rank-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(8,12,16,0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+  cursor: move;
+}
+.rank-title {
+  font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #8a9ba8;
+  text-transform: uppercase;
+}
+.rank-close {
+  background: none; border: none; color: #8a9ba8; cursor: pointer;
+  font-size: 14px; padding: 0 2px; line-height: 1;
+}
+.rank-close:hover { color: #ff2a55; }
+
+/* Body */
+.rank-body {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden;
+}
+
+/* Controls */
+.rank-controls {
+  display: flex; align-items: center; gap: 15px;
+  padding: 8px 12px;
+  background: rgba(8,12,16,0.5);
+}
+.rank-controls.search-row {
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+.control-group {
+  display: flex; align-items: center; gap: 8px;
+}
+.control-group.right-align {
+  margin-left: auto;
+  gap: 4px;
+}
+.rank-controls label {
+  font-size: 12px; font-weight: 600; color: #c8d6e5;
+}
+.rank-controls select, .rank-controls input {
+  background: #d1d5da;
+  border: 1px solid #8a9ba8;
+  color: #1a1e24;
+  padding: 2px 6px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 1px;
+}
+.rank-controls input {
+  width: 150px;
+}
+.rank-controls button {
+  background: #3b4252;
+  border: 1px solid #4c566a;
+  color: #c8d6e5;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.rank-controls button:hover {
+  background: #4c566a;
+}
+.btn-nav {
+  width: 20px; text-align: center; padding: 2px 0;
+}
+
+/* Table */
+.rank-table-wrapper {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid rgba(0,229,255,0.15);
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+}
+.rank-table {
+  width: 100%; border-collapse: collapse;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rank-table th {
+  background: #2e3440;
+  color: #eceff4;
+  font-weight: 600;
+  padding: 6px;
+  border-right: 1px solid #4c566a;
+  position: sticky; top: 0;
+  z-index: 1;
+}
+.rank-table th:last-child {
+  border-right: none;
+}
+.rank-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.rank-table tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+.rank-table tbody tr:nth-child(odd) {
+  background: rgba(255,255,255,0.07);
+}
+
+.col-name, .col-guild { text-align: left; padding-left: 10px !important; }
+
+/* Highlight row colors based on screenshot 1 */
+.highlight-text {
+  color: #ffcc00;
+}
+
+/* Th checkbox */
+.col-race {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.checkbox {
+  width: 12px; height: 12px;
+  background: #4c566a;
+  border: 1px solid #2e3440;
+  border-radius: 2px;
+}
+
+/* Footer */
+.rank-footer {
+  padding: 8px 12px;
+  background: rgba(8,12,16,0.85);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.footer-stats {
+  display: flex; align-items: center; gap: 12px;
+}
+.footer-label {
+  font-size: 13px; font-weight: 700; color: #c8d6e5;
+}
+.footer-val {
+  font-size: 13px; font-weight: 700; color: #c8d6e5;
+}
+
+.footer-controls {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.pagination {
+  display: flex; align-items: center; gap: 6px;
+}
+.page-label {
+  font-size: 13px; font-weight: 600;
+}
+.page-current {
+  font-size: 13px; font-weight: 600; width: 20px; text-align: center;
+}
+.footer-right {
+  display: flex; align-items: center; gap: 15px;
+}
+.btn-refresh {
+  background: #3b4252;
+  border: 1px solid #4c566a;
+  color: #c8d6e5;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.btn-refresh:hover {
+  background: #4c566a;
+}
+.version {
+  font-size: 12px; color: #c8d6e5;
+}
+
+/* Resize handle indicator (white triangle in bottom right) */
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  clip-path: polygon(100% 100%, 100% 0, 0 100%);
+  pointer-events: none; /* Let the actual window resizer handle the click */
+  z-index: 10;
+}

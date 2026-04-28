@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "character-redesign",
+      "name": "Character Redesign",
+      "folder": "windows/character-redesign",
+      "defaultPosition": { "x": 390, "y": 130, "width": 340, "height": 480 },
+      "defaultOpen": false
     }
   ]
 }

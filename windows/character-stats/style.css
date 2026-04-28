@@ -1,0 +1,96 @@
+.stats-container {
+  display: flex; flex-direction: column; height: 100%;
+  font-family: 'Rajdhani', sans-serif; color: #c8d6e5;
+  background: rgba(8,12,16,0.92); backdrop-filter: blur(8px);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  border: 1px solid rgba(0,229,255,0.15);
+  border-bottom: none;
+}
+
+/* Header */
+.stats-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(8,12,16,0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+  cursor: move;
+}
+.stats-title {
+  font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #8a9ba8;
+}
+.stats-close {
+  background: none; border: none; color: #8a9ba8; cursor: pointer;
+  font-size: 14px; padding: 0 2px; line-height: 1;
+}
+.stats-close:hover { color: #ff2a55; }
+
+/* Body */
+.stats-body {
+  flex: 1; overflow-y: auto; padding: 12px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* Scrollbar for body */
+.stats-body::-webkit-scrollbar {
+  width: 6px;
+}
+.stats-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+.stats-body::-webkit-scrollbar-thumb {
+  background: rgba(200, 100, 0, 0.6);
+}
+
+/* Stats list */
+.stats-list {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 2px 0;
+}
+.stat-label {
+  font-size: 12px; font-weight: 600; color: #7a8b98;
+}
+.stat-val {
+  font-size: 12px; font-weight: 700; color: #d8e6f5;
+  font-family: 'Jura', sans-serif;
+}
+
+/* Mastery list */
+.stats-mastery {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.mastery-row {
+  display: flex; align-items: center; gap: 6px;
+}
+.mastery-label {
+  font-size: 11px; font-weight: 600; color: #7a8b98;
+  width: 90px; flex-shrink: 0;
+}
+.mastery-track {
+  flex: 1; height: 8px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mastery-fill {
+  height: 100%;
+  position: absolute;
+  left: 0; top: 0;
+  background: #7bdc35; /* Bright green like in the image */
+  transition: width .3s;
+}
+.mastery-percent {
+  font-size: 8px; font-weight: 700; color: #fff;
+  z-index: 1;
+}
+.mastery-rank {
+  font-size: 12px; font-weight: 700; color: #e8e8e8;
+  width: 38px; text-align: right; flex-shrink: 0;
+  font-family: 'Jura', sans-serif;
+}

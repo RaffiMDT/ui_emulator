@@ -1,0 +1,360 @@
+/*
+  Guild Window Styles
+  Scope:
+*/
+
+/* Core Layout & Typography */
+{
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #e0e0e0;
+  background: rgba(10, 20, 30, 0.85); /* Glassmorphism base */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 182, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.1) inset;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.guild-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 12px;
+}
+
+/* Color Variables (Used via specific classes to ensure plain CSS) */
+.cyan-text { color: #38b6ff; text-shadow: 0 0 5px rgba(56, 182, 255, 0.4); }
+.muted-text { color: #7a8c99; }
+.success-text { color: #4caf50; }
+.error-text { color: #f44336; }
+.gold-text { color: #ffb74d; }
+
+/* Header & Title */
+.guild-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(56, 182, 255, 0.3);
+  padding-bottom: 8px;
+}
+
+.guild-title-zone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guild-icon-placeholder {
+  color: #38b6ff;
+}
+
+.guild-title-zone h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #38b6ff;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(56, 182, 255, 0.5);
+}
+
+/* Tabs */
+.guild-tabs {
+  display: flex;
+  gap: 15px;
+}
+
+.guild-tab {
+  background: none;
+  border: none;
+  color: #7a8c99;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.guild-tab:hover {
+  color: #e0e0e0;
+}
+
+.guild-tab.active {
+  color: #38b6ff;
+}
+
+.guild-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -9px; /* Align with header border */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #38b6ff;
+  box-shadow: 0 -2px 5px rgba(56, 182, 255, 0.5);
+}
+
+/* Main Content Area */
+.guild-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+  overflow: hidden; /* Manage scrolling inside panels */
+}
+
+/* Panels (Cards) */
+.guild-panel {
+  background: rgba(15, 30, 45, 0.6);
+  border: 1px solid rgba(122, 140, 153, 0.3);
+  padding: 12px;
+  position: relative;
+  /* Chamfered corners trick using clip-path and border */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.panel-title {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: #7a8c99;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(122, 140, 153, 0.2);
+  padding-bottom: 4px;
+}
+
+/* Dashboard Top Row */
+.guild-top-dashboard {
+  display: flex;
+  gap: 12px;
+  height: 160px;
+}
+
+/* Info Panel */
+.guild-info-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.guild-avatar {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #38b6ff;
+  background: rgba(56, 182, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #38b6ff;
+  box-shadow: inset 0 0 10px rgba(56, 182, 255, 0.2);
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.guild-info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guild-name {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+.guild-stats-row {
+  font-size: 13px;
+}
+
+.guild-stat-label {
+  color: #7a8c99;
+  display: inline-block;
+  width: 120px;
+}
+
+.guild-separator {
+  color: #7a8c99;
+  margin: 0 4px;
+}
+
+/* Widgets Split (Finances & Tournament) */
+.guild-widgets-split {
+  flex: 1.5;
+  display: flex;
+  gap: 12px;
+}
+
+.guild-finance-panel,
+.guild-tournament-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.finance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.finance-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.tournament-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.tourney-name {
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+/* Buttons */
+.guild-btn {
+  width: 100%;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+
+.outline-btn {
+  background: transparent;
+  color: #38b6ff;
+  border: 1px solid #38b6ff;
+}
+
+.outline-btn:hover {
+  background: rgba(56, 182, 255, 0.1);
+}
+
+.active-btn {
+  background: rgba(56, 182, 255, 0.2);
+  color: #e0e0e0;
+  border: 1px solid #38b6ff;
+  text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.active-btn:hover {
+  background: rgba(56, 182, 255, 0.4);
+}
+
+/* Members Table Area */
+.guild-members-panel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.members-table-wrapper {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin-top: 5px;
+}
+
+/* Custom Scrollbar for table wrapper */
+.members-table-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+.members-table-wrapper::-webkit-scrollbar-track {
+  background: rgba(10, 20, 30, 0.5);
+}
+.members-table-wrapper::-webkit-scrollbar-thumb {
+  background: #38b6ff;
+}
+
+.members-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.members-table th {
+  color: #7a8c99;
+  font-weight: normal;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(122, 140, 153, 0.2);
+  position: sticky;
+  top: 0;
+  background: rgba(15, 30, 45, 0.95);
+  z-index: 1;
+}
+
+.members-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(122, 140, 153, 0.1);
+}
+
+.guild-member-row {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.guild-member-row:hover {
+  background: rgba(56, 182, 255, 0.05);
+}
+
+.guild-member-row.selected {
+  background: rgba(56, 182, 255, 0.1);
+  box-shadow: inset 2px 0 0 #38b6ff, inset -2px 0 0 #38b6ff;
+}
+
+/* Table columns layout alignment */
+.col-rank { width: 50px; text-align: center; }
+.col-name { font-weight: 500; }
+.col-level { text-align: center; }
+.col-contribution { text-align: right; }
+.col-actions { text-align: center; width: 60px; }
+
+/* Action Buttons */
+.action-icon-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: #7a8c99;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.action-icon-btn:hover {
+  color: #38b6ff;
+  border: 1px solid #38b6ff;
+  background: rgba(56, 182, 255, 0.1);
+}

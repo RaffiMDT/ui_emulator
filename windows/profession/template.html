@@ -1,0 +1,186 @@
+<div class="profession-container" data-export="profession-full">
+
+  <div class="profession-header">
+    <div class="header-left">
+      <svg class="header-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 22h20L12 2z"/>
+      </svg>
+      <span class="window-title">CHOOSE A PROFESSION</span>
+    </div>
+    <div class="header-right">
+      <span class="header-level"><span class="level-label">LV</span> 15</span>
+      <span class="header-name">AGENT JULES</span>
+      <button class="profession-close-btn" title="Close">✕</button>
+    </div>
+  </div>
+
+  <div class="profession-body">
+
+    <!-- Column 1: BASE CLASS -->
+    <div class="col-base-class">
+      <div class="col-title">BASE CLASS</div>
+      <div class="class-list">
+        <button class="class-btn active">
+          <svg class="class-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+          <span>WARRIOR</span>
+        </button>
+        <button class="class-btn">
+          <svg class="class-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          <span>RANGER</span>
+        </button>
+        <button class="class-btn">
+          <svg class="class-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>MAGE</span>
+        </button>
+        <button class="class-btn locked">
+          <svg class="class-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 018 0v4" />
+          </svg>
+          <span>SPECIALIST</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Column 2: PROFESSION SELECT -->
+    <div class="col-profession-select">
+      <div class="col-title">PROFESSION SELECT</div>
+      <div class="profession-cards">
+        <div class="profession-card active">
+          <div class="card-name">GLADIATOR</div>
+          <div class="card-figure">
+            <!-- Figure silhouette using CSS -->
+            <div class="figure-base"></div>
+            <div class="figure-body"></div>
+            <div class="figure-head"></div>
+            <div class="figure-weapon"></div>
+          </div>
+          <div class="card-role">MELEE DPS</div>
+        </div>
+        <div class="profession-card">
+          <div class="card-name">PALADIN</div>
+          <div class="card-figure">
+            <!-- Figure silhouette using CSS -->
+            <div class="figure-base"></div>
+            <div class="figure-body"></div>
+            <div class="figure-head"></div>
+            <div class="figure-shield"></div>
+          </div>
+          <div class="card-role">TANK / SUPPORT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 3: DETAIL & REWARDS -->
+    <div class="col-detail-rewards">
+      <div class="col-title">DETAIL & REWARDS</div>
+
+      <div class="detail-section">
+        <div class="detail-title">GLADIATOR (MELEE DPS)</div>
+        <div class="detail-desc">
+          <p>Masters of close-quarters combat, Gladiators sacrifice defensive capabilities for overwhelming offensive power. They dual-wield weapons to unleash relentless combinations on their foes.</p>
+          <p><span class="highlight">Playstyle:</span> Fast-paced, high risk, high reward. Requires precise timing to maximize damage output while avoiding enemy attacks.</p>
+        </div>
+      </div>
+
+      <div class="rewards-section">
+        <div class="rewards-title">PROFESSION REWARDS</div>
+        <div class="rewards-list">
+          <div class="reward-item">
+            <div class="reward-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="reward-text">GLAD. GEAR SET</div>
+          </div>
+          <div class="reward-item">
+            <div class="reward-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+              </svg>
+            </div>
+            <div class="reward-text">UNIQUE MOUNT</div>
+          </div>
+          <div class="reward-item">
+            <div class="reward-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <div class="reward-text">100,000 CREDITS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 4: ACQUIRED SKILLS -->
+    <div class="col-acquired-skills">
+      <div class="col-title">ACQUIRED SKILLS</div>
+      <div class="skills-list">
+        <div class="skill-item learnable">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+              <path d="M22 4L12 14.01l-3-3" />
+            </svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">WHIRLWIND STRIKE</div>
+            <div class="skill-status">LEARNABLE</div>
+          </div>
+        </div>
+        <div class="skill-item learnable">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">BLOOD RAGE</div>
+            <div class="skill-status">LEARNABLE</div>
+          </div>
+        </div>
+        <div class="skill-item locked">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">EXECUTE</div>
+            <div class="skill-status required">LV 20 REQUIRED</div>
+          </div>
+        </div>
+        <div class="skill-item locked">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 018 0v4" />
+            </svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">BLADE DANCE</div>
+            <div class="skill-status required">LV 35 REQUIRED</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-cancel">CANCEL</button>
+        <button class="btn-confirm">CONFIRM PROFESSION</button>
+      </div>
+    </div>
+
+  </div>
+</div>

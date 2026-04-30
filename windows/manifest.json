@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "crt-terminal",
+      "name": "CRT Terminal",
+      "folder": "windows/crt-terminal",
+      "defaultPosition": { "x": 150, "y": 150, "width": 800, "height": 450 },
+      "defaultOpen": true
     }
   ]
 }

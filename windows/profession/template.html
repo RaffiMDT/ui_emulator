@@ -1,0 +1,161 @@
+<div class="prof-container" data-export="prof-full">
+  <div class="prof-header" data-export="prof-header">
+    <div class="prof-header-left">
+      <svg class="prof-triangle" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2">
+        <path d="M12 4L22 20H2L12 4Z" />
+      </svg>
+      <span class="prof-title" data-export="prof-title">CHOOSE A PROFESSION</span>
+    </div>
+    <div class="prof-header-right">
+      <button class="prof-btn-max" title="Maximize">🗖</button>
+      <button class="prof-btn-close" data-export="prof-close" title="Close">✕</button>
+    </div>
+  </div>
+
+  <div class="prof-body">
+    <!-- Column 1: Base Class -->
+    <div class="prof-col prof-col-base">
+      <div class="prof-col-title">BASE CLASS</div>
+      <div class="prof-base-list">
+        <div class="prof-base-card active">
+          <div class="prof-base-icon warrior-icon"></div>
+          <span class="prof-base-name">WARRIOR</span>
+        </div>
+        <div class="prof-base-card">
+          <div class="prof-base-icon ranger-icon"></div>
+          <span class="prof-base-name">RANGER</span>
+        </div>
+        <div class="prof-base-card">
+          <div class="prof-base-icon mage-icon"></div>
+          <span class="prof-base-name">MAGE</span>
+        </div>
+        <div class="prof-base-card disabled">
+          <div class="prof-base-icon spec-icon"></div>
+          <span class="prof-base-name">SPECIALIST</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 2: Profession Select -->
+    <div class="prof-col prof-col-select">
+      <div class="prof-col-title">PROFESSION SELECT</div>
+      <div class="prof-select-list">
+        <div class="prof-select-card active">
+          <div class="prof-select-name">GLADIATOR</div>
+          <div class="prof-select-img">
+            <!-- Silhouette placeholder -->
+            <svg viewBox="0 0 100 200" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="2">
+              <circle cx="50" cy="40" r="10" />
+              <path d="M50 50 L30 150 L70 150 Z" />
+              <line x1="70" y1="80" x2="90" y2="130" />
+              <ellipse cx="50" cy="160" rx="30" ry="10" />
+            </svg>
+          </div>
+          <div class="prof-select-role">MELEE DPS</div>
+        </div>
+        <div class="prof-select-card">
+          <div class="prof-select-name">PALADIN</div>
+          <div class="prof-select-img">
+            <svg viewBox="0 0 100 200" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2">
+              <circle cx="50" cy="40" r="10" />
+              <path d="M50 50 L30 150 L70 150 Z" />
+              <rect x="15" y="80" width="15" height="30" rx="2" />
+              <ellipse cx="50" cy="160" rx="30" ry="10" />
+            </svg>
+          </div>
+          <div class="prof-select-role">TANK / SUPPORT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 3: Detail & Rewards -->
+    <div class="prof-col prof-col-detail">
+      <div class="prof-col-title">DETAIL & REWARDS</div>
+      <div class="prof-detail-content">
+        <div class="prof-detail-header">GLADIATOR (MELEE DPS)</div>
+        <div class="prof-detail-desc">
+          <p>Masters of close-quarters combat, Gladiators sacrifice defensive capabilities for overwhelming offensive power. They dual-wield weapons to unleash relentless combinations on their foes.</p>
+          <p><b>Playstyle:</b> Fast-paced, high risk, high reward. Requires precise timing to maximize damage output while avoiding enemy attacks.</p>
+        </div>
+
+        <div class="prof-rewards-section">
+          <div class="prof-col-title">PROFESSION REWARDS</div>
+          <div class="prof-rewards-grid">
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon gear-icon"></div>
+              <div class="prof-reward-name">GLAD. GEAR SET</div>
+            </div>
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon mount-icon"></div>
+              <div class="prof-reward-name">UNIQUE MOUNT</div>
+            </div>
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon credit-icon"></div>
+              <div class="prof-reward-name">100,000 CREDITS</div>
+            </div>
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon title-icon"></div>
+              <div class="prof-reward-name">TITLE: CHAMPION</div>
+            </div>
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon potion-icon"></div>
+              <div class="prof-reward-name">EXP POTIONS</div>
+            </div>
+            <div class="prof-reward-cell">
+              <div class="prof-reward-icon slot-icon"></div>
+              <div class="prof-reward-name">BAG SLOTS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Column 4: Acquired Skills -->
+    <div class="prof-col prof-col-skills">
+      <div class="prof-col-title">ACQUIRED SKILLS</div>
+      <div class="prof-skills-list-container">
+        <div class="prof-skills-list">
+          <div class="prof-skill-card active">
+            <div class="prof-skill-icon icon-whirlwind"></div>
+            <div class="prof-skill-info">
+              <div class="prof-skill-name">WHIRLWIND STRIKE</div>
+              <div class="prof-skill-req learnable">LEARNABLE</div>
+            </div>
+          </div>
+          <div class="prof-skill-card active">
+            <div class="prof-skill-icon icon-blood"></div>
+            <div class="prof-skill-info">
+              <div class="prof-skill-name">BLOOD RAGE</div>
+              <div class="prof-skill-req learnable">LEARNABLE</div>
+            </div>
+          </div>
+          <div class="prof-skill-card locked">
+            <div class="prof-skill-icon icon-lock"></div>
+            <div class="prof-skill-info">
+              <div class="prof-skill-name">EXECUTE</div>
+              <div class="prof-skill-req">LV 20 REQUIRED</div>
+            </div>
+          </div>
+          <div class="prof-skill-card locked">
+            <div class="prof-skill-icon icon-lock"></div>
+            <div class="prof-skill-info">
+              <div class="prof-skill-name">BLADE DANCE</div>
+              <div class="prof-skill-req">LV 35 REQUIRED</div>
+            </div>
+          </div>
+          <div class="prof-skill-card locked">
+            <div class="prof-skill-icon icon-lock"></div>
+            <div class="prof-skill-info">
+              <div class="prof-skill-name">FINAL STRIKE</div>
+              <div class="prof-skill-req">LV 50 REQUIRED</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prof-skills-actions">
+        <button class="prof-btn-cancel">CANCEL</button>
+        <button class="prof-btn-confirm">CONFIRM PROFESSION</button>
+      </div>
+    </div>
+  </div>
+</div>

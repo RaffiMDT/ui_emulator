@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "guild",
+      "name": "Guild",
+      "folder": "windows/guild",
+      "defaultPosition": { "x": 200, "y": 100, "width": 800, "height": 600 },
+      "defaultOpen": false
     }
   ]
 }

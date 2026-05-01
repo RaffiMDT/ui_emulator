@@ -1,23 +1,78 @@
-<div class="inv-container" data-export="inv-full">
-  <div class="inv-header" data-export="inv-header">
-    <span class="inv-title" data-export="inv-title">INVENTORY</span>
-    <button class="inv-close" data-export="inv-close" title="Close">✕</button>
-  </div>
-
-  <div class="inv-toolbar" data-export="inv-toolbar">
-    <div class="inv-tabs" data-export="inv-tabs">
-      <button class="inv-tab active">ALL</button>
-      <button class="inv-tab">EQUIP</button>
-      <button class="inv-tab">USE</button>
-      <button class="inv-tab">ETC</button>
+<div class="inventory-wrapper">
+    <div class="title-bar" data-export="dragHandle">
+        <div class="logo-text">N3</div>
+        <div class="title-text">INVENTORY</div>
+        <div class="window-controls">
+            <button class="minimize-btn" title="Minimize to Icon"></button>
+            <button class="close-btn" data-export="closeBtn" title="Close"></button>
+        </div>
     </div>
-    <input class="inv-search" data-export="inv-search" type="text" placeholder="Search..." />
-  </div>
 
-  <div class="inv-grid" data-export="inv-grid"></div>
+    <div class="control-bar">
+        <div class="left-controls">
+            <button class="control-icon sort-asc"></button>
+            <button class="control-icon filter-gear"></button>
+            <button class="control-icon lock"></button>
+            <button class="control-icon trash"></button>
+            <button class="control-icon filter-cross"></button>
+        </div>
+        <div class="right-search">
+            <input type="text" placeholder="" class="search-input">
+            <div class="search-icon"></div>
+        </div>
+    </div>
 
-  <div class="inv-footer" data-export="inv-footer">
-    <span class="inv-count" data-export="inv-count">7/200 SLOTS</span>
-    <span class="inv-gold" data-export="inv-gold">💰 4,250,000</span>
-  </div>
+    <div class="tab-bar">
+        <button class="tab-btn active">ALL ITEMS</button>
+        <button class="tab-btn">CONSUMABLES</button>
+        <button class="tab-btn">GEAR</button>
+        <button class="tab-btn">KEY ITEMS</button>
+    </div>
+
+    <div class="grid-container" data-export="itemGrid">
+        <!-- 60 item slots (6x10) will be injected via JS -->
+    </div>
+
+    <div class="weight-container">
+        <div class="weight-label">Total Weight: 156.4 / 220.0 kg</div>
+        <div class="weight-track">
+            <div class="weight-fill"></div>
+        </div>
+    </div>
+
+    <div class="currency-row">
+        <div class="currencies">
+            <div class="currency-item">
+                <div class="currency-icon dalant"></div>
+                <span>Dalant</span>
+            </div>
+            <div class="currency-item">
+                <div class="currency-icon disena"></div>
+                <span>Disena</span>
+            </div>
+            <div class="currency-item">
+                <div class="currency-icon gold"></div>
+                <span>Gold</span>
+            </div>
+        </div>
+        <button class="talic-btn">
+            <div class="talic-icon"></div>
+            <span>Talic Infusion</span>
+        </button>
+    </div>
+
+    <div class="action-footer">
+        <button class="action-btn orange-btn">
+            <div class="action-icon gavel"></div>
+            <span>Deconstruct</span>
+        </button>
+        <button class="action-btn blue-btn">
+            <div class="action-icon network"></div>
+            <span>Sync to Guild</span>
+        </button>
+        <button class="action-btn blue-btn">
+            <div class="action-icon gavel"></div>
+            <span>Auction Link</span>
+        </button>
+    </div>
 </div>

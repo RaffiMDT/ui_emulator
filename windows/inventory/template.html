@@ -1,23 +1,70 @@
 <div class="inv-container" data-export="inv-full">
   <div class="inv-header" data-export="inv-header">
-    <span class="inv-title" data-export="inv-title">INVENTORY</span>
+    <div class="inv-header-left">
+      <div class="inv-leds">
+        <span class="led"></span>
+        <span class="led"></span>
+        <span class="led"></span>
+      </div>
+      <span class="inv-title" data-export="inv-title">INVENTORY</span>
+    </div>
     <button class="inv-close" data-export="inv-close" title="Close">✕</button>
   </div>
 
-  <div class="inv-toolbar" data-export="inv-toolbar">
-    <div class="inv-tabs" data-export="inv-tabs">
-      <button class="inv-tab active">ALL</button>
-      <button class="inv-tab">EQUIP</button>
-      <button class="inv-tab">USE</button>
-      <button class="inv-tab">ETC</button>
+  <div class="inv-body">
+    <div class="inv-left-panel">
+      <div class="inv-toolbar" data-export="inv-toolbar">
+        <button class="inv-toolbar-btn"><span class="icon-filter"></span> FILTER</button>
+        <button class="inv-toolbar-btn"><span class="icon-sort"></span> SORT</button>
+        <div class="inv-search-wrap">
+          <span class="icon-search"></span>
+          <input class="inv-search" data-export="inv-search" type="text" placeholder="Search" />
+        </div>
+      </div>
+
+      <div class="inv-grid-wrapper">
+        <div class="inv-grid" data-export="inv-grid">
+          <!-- 150 Slots injected via JS -->
+        </div>
+      </div>
+
+      <div class="inv-footer" data-export="inv-footer">
+        <div class="inv-stats-info">
+          <div class="inv-stat-line">Slots taken: 60/150</div>
+          <div class="inv-stat-line">Total weight: 156 / 220.0 kg</div>
+          <div class="inv-weight-bar-bg">
+            <div class="inv-weight-bar-fill" style="width: 70.9%;"></div>
+          </div>
+        </div>
+        <div class="inv-footer-tools">
+          <button class="inv-tool-btn icon-trash" title="Trash"></button>
+          <button class="inv-tool-btn icon-plus" title="Expand"></button>
+          <button class="inv-tool-btn icon-gear" title="Settings"></button>
+        </div>
+      </div>
     </div>
-    <input class="inv-search" data-export="inv-search" type="text" placeholder="Search..." />
-  </div>
 
-  <div class="inv-grid" data-export="inv-grid"></div>
+    <div class="inv-right-panel" data-export="inv-right-panel">
+      <div class="inv-currency-blocks">
+        <div class="inv-currency-block">
+          <div class="inv-currency-title"><span class="icon-gp"></span> Gold points</div>
+          <div class="inv-currency-val">1,234,567,890,123</div>
+        </div>
+        <div class="inv-currency-block">
+          <div class="inv-currency-title"><span class="icon-gold"></span> Gold</div>
+          <div class="inv-currency-val">4,567,890,123,456</div>
+        </div>
+        <div class="inv-currency-block">
+          <div class="inv-currency-title"><span class="icon-dalant"></span> Dalant</div>
+          <div class="inv-currency-val">7,890,123,456,789</div>
+        </div>
+      </div>
 
-  <div class="inv-footer" data-export="inv-footer">
-    <span class="inv-count" data-export="inv-count">7/200 SLOTS</span>
-    <span class="inv-gold" data-export="inv-gold">💰 4,250,000</span>
+      <div class="inv-actions">
+        <button class="inv-action-btn"><span class="icon-upgrade"></span> UPGRADE</button>
+        <button class="inv-action-btn"><span class="icon-craft"></span> CRAFT</button>
+        <button class="inv-action-btn"><span class="icon-collection"></span> COLLECTION</button>
+      </div>
+    </div>
   </div>
 </div>

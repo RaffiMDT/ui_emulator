@@ -1,78 +1,80 @@
 export default {
   id: 'inventory',
   title: 'Inventory',
-  defaultPosition: { x: 580, y: 130, width: 340, height: 380 },
+  defaultPosition: { x: 580, y: 130, width: 600, height: 500 },
   defaultOpen: false,
   dragHandle: '.inv-header',
   resizable: {
     enabled: true,
     handles: ['se', 's', 'e'],
-    minWidth: 260,
-    minHeight: 280,
-    maxWidth: 500,
-    maxHeight: 600,
+    minWidth: 400,
+    minHeight: 300,
+    maxWidth: 800,
+    maxHeight: 700,
   },
   exports: [
     { selector: '[data-export="inv-full"]', name: 'full', label: 'Full Inventory' },
     { selector: '[data-export="inv-header"]', name: 'header', label: 'Title Bar' },
     { selector: '[data-export="inv-title"]', name: 'title', label: 'Title Text' },
     { selector: '[data-export="inv-close"]', name: 'close', label: 'Close Button' },
-    { selector: '[data-export="inv-toolbar"]', name: 'toolbar', label: 'Tabs & Search' },
-    { selector: '[data-export="inv-tabs"]', name: 'tabs', label: 'Filter Tabs' },
+    { selector: '[data-export="inv-toolbar"]', name: 'toolbar', label: 'Toolbar Controls' },
     { selector: '[data-export="inv-search"]', name: 'search', label: 'Search Field' },
     { selector: '[data-export="inv-grid"]', name: 'grid', label: 'Item Grid' },
-    { selector: '[data-export="inv-footer"]', name: 'footer', label: 'Footer Bar' },
-    { selector: '[data-export="inv-count"]', name: 'count', label: 'Slot Count' },
-    { selector: '[data-export="inv-gold"]', name: 'gold', label: 'Gold Amount' },
+    { selector: '[data-export="inv-footer"]', name: 'footer', label: 'Footer Stats' },
+    { selector: '[data-export="inv-right-panel"]', name: 'right-panel', label: 'Currencies & Actions' },
   ],
   init(container) {
     const grid = container.querySelector('.inv-grid');
     if (!grid) return;
 
-    const cellTemplate = (hasItem) => {
-      const c = document.createElement('div');
-      c.className = 'inv-cell' + (hasItem ? ' has' : '');
-      c.innerHTML = '<div class="inv-cell-inner"></div>';
-      return c;
-    };
+    // Define exactly the items from the prompt to inject into the first 60 slots
+    const mockItems = [
+      { class: 'item-horned-mask', count: '', color: '' },
+      { class: 'item-sword', count: '', color: '' },
+      { class: 'item-bow', count: '', color: '' },
+      { class: 'item-ghost-mask', count: '', color: '' },
+      { class: 'item-red-stone', count: '22', color: 'stack-yellow' },
+      { class: 'item-cyber-armor', count: '', color: '' },
+      { class: 'item-cyber-core', count: '', color: '' },
+      { class: 'item-gold-vial', count: '', color: '' },
+      { class: 'item-blue-flask', count: '5', color: 'stack-white' },
+      { class: 'item-mecha-parts', count: '', color: '' },
+      { class: 'item-food', count: '10', color: 'stack-white' },
+      { class: 'item-dark-stone', count: '200', color: 'stack-green' },
+      { class: 'item-blue-glow', count: '99', color: 'stack-yellow' },
+      { class: 'item-sword', count: '', color: '' },
+      { class: 'item-cyber-core', count: '', color: '' },
+      { class: 'item-horned-mask', count: '', color: '' },
+      { class: 'item-gold-vial', count: '2', color: 'stack-white' },
+      { class: 'item-blue-flask', count: '20', color: 'stack-green' },
+      { class: 'item-mecha-parts', count: '50', color: 'stack-white' },
+      { class: 'item-dark-stone', count: '200', color: 'stack-green' },
+      // The rest of the first 60 filled randomly to visually complete the mockup
+    ];
 
-    const fillGrid = () => {
-      const w = grid.clientWidth;
-      const h = grid.clientHeight;
-      const cellW = 42, cellH = 42, gap = 4;
-      const cols = Math.floor((w + gap) / (cellW + gap)) || 1;
-      const rows = Math.floor((h + gap) / (cellH + gap)) || 1;
-      const total = cols * rows;
-      const current = grid.children.length;
+    // Generate 150 slot cells
+    for (let i = 0; i < 150; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'inv-cell';
 
-      if (total > current) {
-        for (let i = current; i < total; i++) {
-          grid.appendChild(cellTemplate(i < 7));
+      // Fill first 60 slots
+      if (i < 60) {
+        const itemIndex = i % mockItems.length; // cycle through mock items
+        const item = mockItems[itemIndex];
+
+        const iconDiv = document.createElement('div');
+        iconDiv.className = `item-icon ${item.class}`;
+        cell.appendChild(iconDiv);
+
+        if (item.count) {
+          const stackDiv = document.createElement('div');
+          stackDiv.className = `inv-stack ${item.color}`;
+          stackDiv.textContent = item.count;
+          cell.appendChild(stackDiv);
         }
-      } else if (total < current) {
-        for (let i = current; i > total; i--) grid.removeChild(grid.lastElementChild);
       }
-
-      // Update counter
-      const counter = container.querySelector('.inv-count');
-      if (counter) {
-        const filled = grid.querySelectorAll('.inv-cell.has').length;
-        counter.textContent = filled + '/' + total + ' SLOTS';
-      }
-    };
-
-    const ro = new ResizeObserver(() => fillGrid());
-    ro.observe(grid);
-    fillGrid();
-
-    // Tab switching
-    const tabs = container.querySelectorAll('.inv-tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-      });
-    });
+      grid.appendChild(cell);
+    }
 
     container.querySelector('.inv-close')?.addEventListener('click', () => {
       import('../../js/core/window-manager.js').then(m => m.windowManager.close('inventory'));

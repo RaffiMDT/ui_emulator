@@ -1,24 +1,22 @@
 export default {
   id: 'inventory',
   title: 'Inventory',
-  defaultPosition: { x: 580, y: 130, width: 340, height: 380 },
+  defaultPosition: { x: 450, y: 100, width: 620, height: 560 },
   defaultOpen: false,
-  dragHandle: '.inv-header',
+  dragHandle: '.inv-top-panel',
   resizable: {
     enabled: true,
     handles: ['se', 's', 'e'],
-    minWidth: 260,
-    minHeight: 280,
-    maxWidth: 500,
-    maxHeight: 600,
+    minWidth: 550,
+    minHeight: 500,
+    maxWidth: 800,
+    maxHeight: 700,
   },
   exports: [
     { selector: '[data-export="inv-full"]', name: 'full', label: 'Full Inventory' },
     { selector: '[data-export="inv-header"]', name: 'header', label: 'Title Bar' },
     { selector: '[data-export="inv-title"]', name: 'title', label: 'Title Text' },
     { selector: '[data-export="inv-close"]', name: 'close', label: 'Close Button' },
-    { selector: '[data-export="inv-toolbar"]', name: 'toolbar', label: 'Tabs & Search' },
-    { selector: '[data-export="inv-tabs"]', name: 'tabs', label: 'Filter Tabs' },
     { selector: '[data-export="inv-search"]', name: 'search', label: 'Search Field' },
     { selector: '[data-export="inv-grid"]', name: 'grid', label: 'Item Grid' },
     { selector: '[data-export="inv-footer"]', name: 'footer', label: 'Footer Bar' },
@@ -29,50 +27,52 @@ export default {
     const grid = container.querySelector('.inv-grid');
     if (!grid) return;
 
-    const cellTemplate = (hasItem) => {
-      const c = document.createElement('div');
-      c.className = 'inv-cell' + (hasItem ? ' has' : '');
-      c.innerHTML = '<div class="inv-cell-inner"></div>';
-      return c;
-    };
+    // Define mock items to fill the first 65 cells approximately like the image
+    const items = [
+      // Row 1 (Weapons & Armor)
+      { icon: '⚔️', rare: '' }, { icon: '🛡️', rare: '' }, { icon: '🏹', rare: '' }, { icon: '🗡️', rare: '' }, { icon: '🛡️', rare: '' }, { icon: '⚔️', rare: '' }, { icon: '🏹', rare: '' }, { icon: '🛡️', rare: '' }, { icon: '🗡️', rare: '' }, { icon: '⚔️', rare: '' },
+      // Row 2 (Helmets, rings, amulets)
+      { icon: '🪖', rare: '' }, { icon: '💍', rare: '' }, { icon: '📿', rare: '' }, { icon: '🪖', rare: '' }, { icon: '💍', rare: '' }, { icon: '📿', rare: '' }, { icon: '🪖', rare: '' }, { icon: '💍', rare: '' }, { icon: '📿', rare: '' }, { icon: '🪖', rare: '' },
+      // Row 3 (Skulls, masks, gems, containers)
+      { icon: '💀', rare: '' }, { icon: '👺', rare: '' }, { icon: '💎', rare: '' }, { icon: '📦', rare: '' }, { icon: '💀', rare: '' }, { icon: '👺', rare: '' }, { icon: '💎', rare: '' }, { icon: '📦', rare: '' }, { icon: '💀', rare: '' }, { icon: '💎', rare: '' },
+      // Row 4 (Scrolls, books, runestones)
+      { icon: '📜', rare: '' }, { icon: '📚', rare: '' }, { icon: '🗿', rare: 'rare-orange' }, { icon: '🗿', rare: 'rare-red' }, { icon: '📜', rare: '' }, { icon: '📚', rare: '' }, { icon: '🗿', rare: 'rare-orange' }, { icon: '🗿', rare: 'rare-red' }, { icon: '📜', rare: '' }, { icon: '📚', rare: '' },
+      // Row 5 (Blue Potions)
+      { icon: '🧪', count: '137', rare: '' }, { icon: '🧪', count: '100', rare: '' }, { icon: '🧪', count: '50', rare: '' }, { icon: '🧪', count: '25', rare: '' }, { icon: '🧪', count: '10', rare: '' }, { icon: '🧪', count: '5', rare: '' }, { icon: '🧪', count: '2', rare: '' }, { icon: '🧪', count: '1', rare: '' }, { icon: '🧪', count: '200', rare: '' }, { icon: '🧪', count: '150', rare: '' },
+      // Row 6 (Red Potions, Food, Rare Ingredients)
+      { icon: '🩸', count: '200', rare: '' }, { icon: '🩸', count: '150', rare: '' }, { icon: '🍗', count: '119', rare: '' }, { icon: '🍗', count: '50', rare: '' }, { icon: '🌿', count: '100', rare: '' }, { icon: '🌿', count: '75', rare: '' }, { icon: '🍄', count: '50', rare: '' }, { icon: '🍄', count: '25', rare: '' }, { icon: '🩸', count: '10', rare: '' }, { icon: '🍗', count: '5', rare: '' },
+      // Row 7 (Partial fill)
+      { icon: '🔮', count: '1', rare: 'rare-purple' }, { icon: '🍗', count: '10', rare: '' }, { icon: '📜', count: '5', rare: '' }, { icon: '💎', count: '2', rare: '' }, { icon: '🗡️', count: '1', rare: '' }
+    ];
 
-    const fillGrid = () => {
-      const w = grid.clientWidth;
-      const h = grid.clientHeight;
-      const cellW = 42, cellH = 42, gap = 4;
-      const cols = Math.floor((w + gap) / (cellW + gap)) || 1;
-      const rows = Math.floor((h + gap) / (cellH + gap)) || 1;
-      const total = cols * rows;
-      const current = grid.children.length;
+    const totalCells = 80; // 10x8 grid
 
-      if (total > current) {
-        for (let i = current; i < total; i++) {
-          grid.appendChild(cellTemplate(i < 7));
+    for (let i = 0; i < totalCells; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'inv-cell';
+
+      if (i < items.length) {
+        const item = items[i];
+        cell.classList.add('has-item');
+        if (item.rare) cell.classList.add(item.rare);
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'inv-item-icon';
+        iconSpan.textContent = item.icon;
+        cell.appendChild(iconSpan);
+
+        if (item.count) {
+          const countSpan = document.createElement('span');
+          countSpan.className = 'inv-counter';
+          countSpan.textContent = item.count;
+          cell.appendChild(countSpan);
         }
-      } else if (total < current) {
-        for (let i = current; i > total; i--) grid.removeChild(grid.lastElementChild);
+      } else {
+        cell.classList.add('empty');
       }
 
-      // Update counter
-      const counter = container.querySelector('.inv-count');
-      if (counter) {
-        const filled = grid.querySelectorAll('.inv-cell.has').length;
-        counter.textContent = filled + '/' + total + ' SLOTS';
-      }
-    };
-
-    const ro = new ResizeObserver(() => fillGrid());
-    ro.observe(grid);
-    fillGrid();
-
-    // Tab switching
-    const tabs = container.querySelectorAll('.inv-tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-      });
-    });
+      grid.appendChild(cell);
+    }
 
     container.querySelector('.inv-close')?.addEventListener('click', () => {
       import('../../js/core/window-manager.js').then(m => m.windowManager.close('inventory'));

@@ -1,23 +1,76 @@
-<div class="inv-container" data-export="inv-full">
-  <div class="inv-header" data-export="inv-header">
-    <span class="inv-title" data-export="inv-title">INVENTORY</span>
-    <button class="inv-close" data-export="inv-close" title="Close">✕</button>
-  </div>
+<div class="inv-wrapper" data-export="inv-full">
+  <div class="inv-container">
+    <!-- Frame Rivets -->
+    <div class="rivet tl"></div>
+    <div class="rivet tr"></div>
+    <div class="rivet bl"></div>
+    <div class="rivet br"></div>
 
-  <div class="inv-toolbar" data-export="inv-toolbar">
-    <div class="inv-tabs" data-export="inv-tabs">
-      <button class="inv-tab active">ALL</button>
-      <button class="inv-tab">EQUIP</button>
-      <button class="inv-tab">USE</button>
-      <button class="inv-tab">ETC</button>
+    <!-- Header / Top Panel -->
+    <div class="inv-header" data-export="inv-header">
+      <div class="inv-header-top">
+        <div class="inv-spacer"></div>
+        <div class="inv-title" data-export="inv-title">INVENTORY</div>
+        <button class="inv-close" data-export="inv-close" title="Close">✕</button>
+      </div>
+      <div class="inv-toolbar" data-export="inv-toolbar">
+        <button class="inv-btn-filter">
+          <span class="icon">🔽</span> FILTER
+        </button>
+        <button class="inv-btn-sort">
+          <span class="icon">⇋</span> SORT
+        </button>
+        <div class="inv-search-wrap">
+          <span class="icon">🔍</span>
+          <input class="inv-search" data-export="inv-search" type="text" placeholder="Search" />
+        </div>
+      </div>
     </div>
-    <input class="inv-search" data-export="inv-search" type="text" placeholder="Search..." />
-  </div>
 
-  <div class="inv-grid" data-export="inv-grid"></div>
+    <!-- Grid -->
+    <div class="inv-grid-wrapper">
+      <div class="inv-grid" data-export="inv-grid">
+        <!-- 10x8 cells generated via JS -->
+      </div>
+    </div>
 
-  <div class="inv-footer" data-export="inv-footer">
-    <span class="inv-count" data-export="inv-count">7/200 SLOTS</span>
-    <span class="inv-gold" data-export="inv-gold">💰 4,250,000</span>
+    <!-- Footer / Bottom Panel -->
+    <div class="inv-footer" data-export="inv-footer">
+      <!-- Left side: Stats -->
+      <div class="inv-footer-left">
+        <div class="inv-trash-icon">🗑️</div>
+        <div class="inv-stats">
+          <div class="inv-slots">Slots taken: 60/150</div>
+          <div class="inv-weight-wrap">
+            <div class="inv-weight-text">Total weight: 156 / 220.0 kg</div>
+            <div class="inv-weight-bar-bg">
+              <div class="inv-weight-bar-fill" style="width: 66%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Action Buttons -->
+      <div class="inv-footer-center">
+        <button class="inv-action-btn inv-btn-plus">➕</button>
+        <button class="inv-action-btn inv-btn-settings">⚙️</button>
+        <button class="inv-action-btn inv-btn-upgrade"><span class="icon">⬆️</span> UPGRADE</button>
+        <button class="inv-action-btn inv-btn-craft"><span class="icon">🔨</span> CRAFT</button>
+        <button class="inv-action-btn inv-btn-collection"><span class="icon">📚</span> COLLECTION</button>
+      </div>
+
+      <!-- Right: Currencies -->
+      <div class="inv-footer-right">
+        <div class="inv-currency">
+          <span class="icon-star">⭐</span> Gold points: 1,234,567,890,123
+        </div>
+        <div class="inv-currency">
+          <span class="icon-gold">🟨</span> Gold: 4,567,890,123,456
+        </div>
+        <div class="inv-currency">
+          <span class="icon-crystal">💎</span> Dalant: 7,890,123,456,789
+        </div>
+      </div>
+    </div>
   </div>
 </div>

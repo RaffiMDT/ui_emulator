@@ -1,16 +1,16 @@
 export default {
   id: 'inventory',
   title: 'Inventory',
-  defaultPosition: { x: 580, y: 130, width: 340, height: 380 },
+  defaultPosition: { x: 500, y: 100, width: 440, height: 580 },
   defaultOpen: false,
   dragHandle: '.inv-header',
   resizable: {
     enabled: true,
     handles: ['se', 's', 'e'],
-    minWidth: 260,
-    minHeight: 280,
-    maxWidth: 500,
-    maxHeight: 600,
+    minWidth: 380,
+    minHeight: 400,
+    maxWidth: 700,
+    maxHeight: 800,
   },
   exports: [
     { selector: '[data-export="inv-full"]', name: 'full', label: 'Full Inventory' },
@@ -18,21 +18,53 @@ export default {
     { selector: '[data-export="inv-title"]', name: 'title', label: 'Title Text' },
     { selector: '[data-export="inv-close"]', name: 'close', label: 'Close Button' },
     { selector: '[data-export="inv-toolbar"]', name: 'toolbar', label: 'Tabs & Search' },
-    { selector: '[data-export="inv-tabs"]', name: 'tabs', label: 'Filter Tabs' },
-    { selector: '[data-export="inv-search"]', name: 'search', label: 'Search Field' },
     { selector: '[data-export="inv-grid"]', name: 'grid', label: 'Item Grid' },
+    { selector: '[data-export="inv-currency"]', name: 'currency', label: 'Currency Panel' },
     { selector: '[data-export="inv-footer"]', name: 'footer', label: 'Footer Bar' },
-    { selector: '[data-export="inv-count"]', name: 'count', label: 'Slot Count' },
-    { selector: '[data-export="inv-gold"]', name: 'gold', label: 'Gold Amount' },
+    { selector: '[data-export="inv-stats"]', name: 'stats', label: 'Stats Panel' },
+    { selector: '[data-export="inv-buttons"]', name: 'buttons', label: 'Bottom Buttons' },
   ],
   init(container) {
-    const grid = container.querySelector('.inv-grid');
+    const grid = container.querySelector('.inv-grid-content');
     if (!grid) return;
 
-    const cellTemplate = (hasItem) => {
+    // Hardcode some example items that match the user request
+    const exampleItems = [
+      { id: 'mask-horned', label: '', count: '', icon: '👹' }, // Placeholder icons since we don't have images
+      { id: 'sword', label: '', count: '', icon: '🗡️' },
+      { id: 'bow', label: '', count: '', icon: '🏹' },
+      { id: 'ghost-mask', label: '', count: '', icon: '👻' },
+      { id: 'red-stone', label: '', count: '', icon: '💎' },
+      { id: 'cyber-armor', label: '', count: '', icon: '🛡️' },
+      { id: 'vials', label: '', count: '200', color: '#00ff00', icon: '🧪' },
+      { id: 'blue-potion', label: '', count: '22', color: '#ffff00', icon: '🫙' },
+      { id: 'mecha-parts', label: '', count: '', icon: '⚙️' },
+      { id: 'food-dish', label: '', count: '', icon: '🍲' },
+      { id: 'dark-stone', label: '', count: '', icon: '🌑' },
+      { id: 'blue-glow', label: '', count: '', icon: '✨' },
+    ];
+
+    const cellTemplate = (item, isFilled) => {
       const c = document.createElement('div');
-      c.className = 'inv-cell' + (hasItem ? ' has' : '');
-      c.innerHTML = '<div class="inv-cell-inner"></div>';
+      c.className = 'inv-cell' + (isFilled ? ' has-item' : '');
+
+      let innerHTML = '<div class="inv-cell-inner"></div>';
+
+      if (isFilled && item) {
+        let countHtml = '';
+        if (item.count) {
+          countHtml = `<span class="inv-item-count" style="color: ${item.color || '#fff'}">${item.count}</span>`;
+        }
+
+        innerHTML = `
+          <div class="inv-cell-inner">
+            <span class="inv-item-icon">${item.icon || ''}</span>
+            ${countHtml}
+          </div>
+        `;
+      }
+
+      c.innerHTML = innerHTML;
       return c;
     };
 
@@ -47,17 +79,11 @@ export default {
 
       if (total > current) {
         for (let i = current; i < total; i++) {
-          grid.appendChild(cellTemplate(i < 7));
+          const item = i < exampleItems.length ? exampleItems[i] : null;
+          grid.appendChild(cellTemplate(item, i < exampleItems.length));
         }
       } else if (total < current) {
         for (let i = current; i > total; i--) grid.removeChild(grid.lastElementChild);
-      }
-
-      // Update counter
-      const counter = container.querySelector('.inv-count');
-      if (counter) {
-        const filled = grid.querySelectorAll('.inv-cell.has').length;
-        counter.textContent = filled + '/' + total + ' SLOTS';
       }
     };
 
@@ -66,7 +92,7 @@ export default {
     fillGrid();
 
     // Tab switching
-    const tabs = container.querySelectorAll('.inv-tab');
+    const tabs = container.querySelectorAll('.inv-filter-btn, .inv-sort-btn');
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));

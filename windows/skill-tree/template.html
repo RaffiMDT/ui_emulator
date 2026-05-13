@@ -1,0 +1,120 @@
+<div class="skill-tree-container" data-export="skill-tree-full">
+  <div class="skill-tree-header">
+    <div class="header-tabs">
+      <div class="tab active">ACTIVE SKILLS</div>
+      <div class="tab">PASSIVE SKILLS</div>
+      <div class="tab">MASTERY</div>
+      <div class="tab">MECH SYSTEM</div>
+    </div>
+    <button class="close-btn">✕</button>
+  </div>
+
+  <div class="skill-tree-top-info">
+    <div class="char-info">
+      <div class="portrait"></div>
+      <div class="char-details">
+        <span class="level">Lv. 55</span>
+        <span class="race">BELLATO UNION</span>
+        <span class="class">GUNSLINGER / DRIVER</span>
+      </div>
+    </div>
+    <div class="sp-info">
+      <span class="sp-amount">250 SP AVAILABLE</span>
+    </div>
+  </div>
+
+  <div class="skill-tree-body">
+    <div class="main-skill-area">
+      <div class="categories-sidebar">
+        <div class="category">BASIC SKILLS</div>
+        <div class="category">ADVANCED</div>
+        <div class="category">SPECIALIZED</div>
+        <div class="category active">ULTIMATE</div>
+      </div>
+
+      <div class="node-network">
+        <!-- Glowing connection lines -->
+        <svg class="connection-lines">
+          <!-- Flowing blue to amber -->
+          <path d="M 50 150 C 150 150, 150 200, 250 200" stroke="url(#blue-to-amber)" fill="none" stroke-width="3" />
+          <path d="M 50 250 C 150 250, 150 200, 250 200" stroke="url(#blue-to-amber)" fill="none" stroke-width="3" />
+          <path d="M 250 200 C 350 200, 350 200, 450 200" stroke="#ffaa00" fill="none" stroke-width="3" />
+
+          <defs>
+            <linearGradient id="blue-to-amber" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00d8ff" />
+              <stop offset="100%" stop-color="#ffaa00" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Nodes -->
+        <div class="node blue max" style="top: 130px; left: 30px;">
+          <div class="icon"></div>
+          <span class="node-label">Max</span>
+        </div>
+        <div class="node blue" style="top: 230px; left: 30px;">
+          <div class="icon"></div>
+          <span class="node-label">Lv. 2</span>
+        </div>
+        <div class="node central amber" style="top: 170px; left: 220px;">
+          <div class="icon"></div>
+          <span class="node-label">Lv. 1</span>
+        </div>
+        <div class="node ultimate amber selected" style="top: 160px; left: 420px;">
+          <div class="icon"></div>
+          <span class="node-label">Lv. 4/10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="skill-details">
+        <div class="skill-title-row">
+          <h2 class="skill-name">QUANTUM SHOT</h2>
+          <span class="skill-level">Lv. 4/10</span>
+        </div>
+        <div class="skill-status">Active</div>
+
+        <p class="skill-desc">Fires a concentrated energy beam that pierces enemies and applies a slow effect.</p>
+
+        <div class="skill-stats">
+          <div class="stat-row"><span class="stat-name">Damage:</span> <span class="stat-val">175 / 330</span></div>
+          <div class="stat-row"><span class="stat-name">Crit Chance:</span> <span class="stat-val">80.80%</span></div>
+          <div class="stat-row"><span class="stat-name">Cooldown:</span> <span class="stat-val">20s</span></div>
+          <div class="stat-row"><span class="stat-name">Resource Cost:</span> <span class="stat-val">25 SP</span></div>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <div class="model-placeholder">
+          <!-- 3D character mock -->
+          <div class="mock-beam"></div>
+        </div>
+      </div>
+
+      <div class="skill-enhancements">
+        <h3>SKILL ENHANCEMENTS</h3>
+        <div class="enhancement-options">
+          <label class="enhancement">
+            <input type="checkbox" checked />
+            <span class="opt-text">EXTRA DAMAGE</span>
+          </label>
+          <label class="enhancement">
+            <input type="checkbox" />
+            <span class="opt-text">REDUCED COOLDOWN</span>
+          </label>
+          <label class="enhancement">
+            <input type="checkbox" />
+            <span class="opt-text">ADD AMPLIFIER</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-learn">LEARN NEXT LEVEL</button>
+        <button class="btn-reset">RESET POINTS</button>
+      </div>
+    </div>
+  </div>
+</div>

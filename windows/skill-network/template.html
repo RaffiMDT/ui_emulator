@@ -1,0 +1,149 @@
+<div class="skill-network-container" data-export="skill-network-full">
+  <div class="skill-network-header">
+    <div class="header-title">NEURAL SKILL NETWORK - RF ONLINE: REMAKE</div>
+    <button class="close-btn">✕</button>
+  </div>
+
+  <div class="skill-network-content">
+
+    <!-- Left Sidebar: Character Profile -->
+    <div class="sidebar-left" data-export="character-profile">
+      <div class="character-portrait-wrapper">
+        <div class="vertical-text">BELLATO PILOT</div>
+        <div class="character-portrait"></div>
+        <div class="character-logo">
+          <h2>BELLATO</h2>
+          <span>Advanced Armor</span>
+        </div>
+      </div>
+
+      <div class="class-cards">
+        <div class="class-card active">Assault Specialist</div>
+        <div class="class-card">Aegis Defender</div>
+        <div class="class-card">Orbital Tactician</div>
+      </div>
+
+      <div class="resonance-gauge">
+        <svg viewBox="0 0 100 100">
+          <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+          <circle class="gauge-fill" cx="50" cy="50" r="45"></circle>
+        </svg>
+        <div class="resonance-value">
+          <div class="res-num">120</div>
+          <div class="res-label">Core Resonance Level</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Panel: Neural Skill Network -->
+    <div class="center-panel" data-export="neural-tree">
+      <div class="neural-tree-container">
+        <!-- Connecting Lines (Decorative) -->
+        <svg class="neural-connections">
+          <path d="M 150 100 C 250 100, 200 250, 300 250" />
+          <path d="M 300 250 C 400 250, 350 150, 450 150" />
+          <path d="M 300 250 C 400 250, 350 350, 450 350" />
+        </svg>
+
+        <!-- Skill Nodes -->
+        <div class="skill-node node-focused-strike" style="left: 100px; top: 80px;">
+          <div class="node-icon"></div>
+          <span>Focused Strike</span>
+        </div>
+
+        <div class="skill-node node-quantum-strike main-node" style="left: 250px; top: 210px;">
+          <div class="node-icon"></div>
+          <span>Quantum Strike</span>
+          <div class="modifier-nodes">
+            <div class="mod-node dmg-amp" title="Damage Amp"></div>
+            <div class="mod-node cdr" title="Cooldown Reduction"></div>
+          </div>
+        </div>
+
+        <div class="skill-node node-gravity-well" style="left: 400px; top: 110px;">
+          <div class="node-icon"></div>
+          <span>Gravity Well</span>
+        </div>
+
+        <div class="skill-node node-plasma-beam" style="left: 400px; top: 310px;">
+          <div class="node-icon"></div>
+          <span>Plasma Beam</span>
+          <div class="modifier-nodes">
+            <div class="mod-node aoe" title="Area Increase"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="equipped-skills-bar">
+        <div class="equipped-slots">
+          <div class="skill-slot occupied"></div>
+          <div class="skill-slot occupied"></div>
+          <div class="skill-slot empty"></div>
+          <div class="skill-slot empty"></div>
+        </div>
+        <div class="skill-actions">
+          <button class="btn btn-secondary">Reset Skills</button>
+          <button class="btn btn-primary">Confirm Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Skill Details -->
+    <div class="sidebar-right" data-export="skill-details">
+      <div class="details-header">
+        <h3>Selected Skill: Orbital Strike</h3>
+      </div>
+
+      <div class="video-preview-window">
+        <div class="preview-placeholder">
+          <div class="preview-play-icon">▶</div>
+        </div>
+      </div>
+
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Rank</span>
+          <span class="stat-value highlight-amber">5/5</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Damage</span>
+          <span class="stat-value">1250-1480 (Plasma)</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Cooldown</span>
+          <span class="stat-value highlight-blue">45s</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Energy Cost</span>
+          <span class="stat-value">75</span>
+        </div>
+      </div>
+
+      <div class="skill-runes-section">
+        <h4>Skill Runes</h4>
+        <div class="runes-list">
+          <div class="rune-icon active"></div>
+          <div class="rune-icon"></div>
+          <div class="rune-icon locked"></div>
+        </div>
+      </div>
+
+      <div class="synergy-section">
+        <h4>Synergy</h4>
+        <div class="synergy-combo">
+          Gravity Well <span>+</span> Orbital Strike
+        </div>
+      </div>
+
+      <div class="unlock-requirements">
+        <h4>Unlock Requirements</h4>
+        <ul>
+          <li class="req-met">✓ Level 45 Reached</li>
+          <li class="req-met">✓ Quantum Strike Rank 3</li>
+          <li class="req-unmet">✗ 5000 Force Points</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>

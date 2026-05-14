@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "skill-network",
+      "name": "Neural Skill Network",
+      "folder": "windows/skill-network",
+      "defaultPosition": { "x": 100, "y": 100, "width": 1000, "height": 600 },
+      "defaultOpen": false
     }
   ]
 }

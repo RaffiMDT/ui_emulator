@@ -1,0 +1,467 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+.skill-network-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 14, 24, 0.95);
+  border: 1px solid rgba(0, 168, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.15), inset 0 0 30px rgba(0, 0, 0, 0.8);
+  font-family: 'Rajdhani', sans-serif;
+  color: #e0e6ed;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.skill-network-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: linear-gradient(90deg, rgba(0, 168, 255, 0.2) 0%, rgba(10, 14, 24, 0) 100%);
+  border-bottom: 1px solid rgba(0, 168, 255, 0.4);
+}
+
+.header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #00c8ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #8fa4b8;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.close-btn:hover {
+  color: #ff3366;
+  text-shadow: 0 0 8px rgba(255, 51, 102, 0.8);
+}
+
+.skill-network-content {
+  display: flex;
+  flex: 1;
+  height: calc(100% - 35px);
+}
+
+/* Sidebar Left: Character Profile */
+.sidebar-left {
+  width: 260px;
+  min-width: 260px;
+  background: rgba(15, 20, 30, 0.8);
+  border-right: 1px solid rgba(255, 170, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  position: relative;
+}
+
+.character-portrait-wrapper {
+  position: relative;
+  height: 220px;
+  background: linear-gradient(180deg, rgba(255, 170, 0, 0.05) 0%, rgba(255, 170, 0, 0.15) 100%);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.vertical-text {
+  position: absolute;
+  left: 4px;
+  bottom: 10px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  color: rgba(255, 170, 0, 0.6);
+  letter-spacing: 4px;
+}
+
+.character-portrait {
+  position: absolute;
+  top: 0; left: 24px; right: 0; bottom: 0;
+  /* Placeholder for character image */
+  background: radial-gradient(circle at top, #2a251e 0%, #111 100%);
+}
+
+.character-logo {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  text-align: right;
+}
+.character-logo h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #ffaa00;
+  text-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+  line-height: 1;
+}
+.character-logo span {
+  font-size: 10px;
+  color: #a09070;
+  text-transform: uppercase;
+}
+
+.class-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: auto;
+}
+
+.class-card {
+  padding: 8px 12px;
+  background: rgba(20, 30, 45, 0.6);
+  border: 1px solid rgba(100, 120, 150, 0.3);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8fa4b8;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.class-card:hover {
+  background: rgba(30, 45, 65, 0.8);
+  border-color: rgba(0, 168, 255, 0.5);
+}
+.class-card.active {
+  background: rgba(255, 170, 0, 0.15);
+  border-color: #ffaa00;
+  color: #ffaa00;
+  box-shadow: inset 0 0 10px rgba(255, 170, 0, 0.2);
+}
+
+.resonance-gauge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 168, 255, 0.2);
+}
+
+.resonance-gauge svg {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+.gauge-bg {
+  fill: none;
+  stroke: rgba(0, 168, 255, 0.1);
+  stroke-width: 8;
+}
+.gauge-fill {
+  fill: none;
+  stroke: #00c8ff;
+  stroke-width: 8;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 80;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px #00c8ff);
+}
+.resonance-value {
+  display: flex;
+  flex-direction: column;
+}
+.res-num {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+  line-height: 1;
+}
+.res-label {
+  font-size: 10px;
+  color: #8fa4b8;
+  text-transform: uppercase;
+}
+
+/* Center Panel: Neural Skill Network */
+.center-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(15, 25, 40, 0.8) 0%, rgba(5, 8, 12, 1) 100%);
+  overflow: hidden;
+}
+
+.neural-tree-container {
+  flex: 1;
+  position: relative;
+}
+
+.neural-connections {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+.neural-connections path {
+  fill: none;
+  stroke: rgba(255, 170, 0, 0.4);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px rgba(255, 170, 0, 0.8));
+}
+
+.skill-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.skill-node span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0b4c8;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+  transition: color 0.2s;
+}
+.skill-node:hover span {
+  color: #ffffff;
+}
+
+.node-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(20, 30, 45, 0.9);
+  border: 2px solid rgba(0, 168, 255, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+  transition: all 0.3s;
+}
+.skill-node:hover .node-icon {
+  border-color: #00c8ff;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.6);
+  transform: scale(1.05);
+}
+.skill-node.main-node .node-icon {
+  width: 64px;
+  height: 64px;
+  border-color: #ffaa00;
+  box-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+}
+.skill-node.main-node:hover .node-icon {
+  border-color: #ffcc00;
+  box-shadow: 0 0 30px rgba(255, 170, 0, 0.8);
+}
+
+.modifier-nodes {
+  position: absolute;
+  top: -10px; right: -10px;
+  display: flex;
+  gap: 4px;
+}
+.mod-node {
+  width: 16px;
+  height: 16px;
+  background: #ff3366;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  box-shadow: 0 0 8px rgba(255, 51, 102, 0.6);
+}
+.mod-node.cdr { background: #00c8ff; box-shadow: 0 0 8px rgba(0, 200, 255, 0.6); }
+
+.equipped-skills-bar {
+  height: 80px;
+  background: rgba(10, 15, 25, 0.9);
+  border-top: 1px solid rgba(0, 168, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.equipped-slots {
+  display: flex;
+  gap: 12px;
+}
+.skill-slot {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(100, 120, 150, 0.3);
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+.skill-slot.occupied {
+  border-color: #00c8ff;
+  background: radial-gradient(circle, rgba(0,168,255,0.2) 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.skill-actions {
+  display: flex;
+  gap: 12px;
+}
+.btn {
+  padding: 8px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary {
+  background: transparent;
+  color: #8fa4b8;
+  border: 1px solid rgba(143, 164, 184, 0.5);
+}
+.btn-secondary:hover {
+  background: rgba(143, 164, 184, 0.1);
+  color: #fff;
+}
+.btn-primary {
+  background: rgba(255, 170, 0, 0.1);
+  color: #ffaa00;
+  border: 1px solid #ffaa00;
+  box-shadow: 0 0 10px rgba(255, 170, 0, 0.2);
+}
+.btn-primary:hover {
+  background: rgba(255, 170, 0, 0.3);
+  box-shadow: 0 0 15px rgba(255, 170, 0, 0.5);
+  color: #fff;
+}
+
+/* Sidebar Right: Skill Details */
+.sidebar-right {
+  width: 280px;
+  min-width: 280px;
+  background: rgba(15, 20, 30, 0.8);
+  border-left: 1px solid rgba(0, 168, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.details-header {
+  border-bottom: 1px solid rgba(0, 168, 255, 0.3);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+.details-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #00c8ff;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(0, 200, 255, 0.4);
+}
+
+.video-preview-window {
+  width: 100%;
+  height: 140px;
+  background: #000;
+  border: 1px solid rgba(0, 168, 255, 0.5);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 168, 255, 0.1);
+}
+.preview-placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 168, 255, 0.1) 0%, rgba(0, 0, 0, 1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-play-icon {
+  font-size: 32px;
+  color: rgba(0, 200, 255, 0.6);
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+}
+
+.stats-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(100, 120, 150, 0.2);
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.stat-label {
+  color: #8fa4b8;
+}
+.stat-value {
+  font-weight: 600;
+  color: #e0e6ed;
+}
+.highlight-amber { color: #ffaa00; text-shadow: 0 0 4px rgba(255, 170, 0, 0.5); }
+.highlight-blue { color: #00c8ff; text-shadow: 0 0 4px rgba(0, 200, 255, 0.5); }
+
+.sidebar-right h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #a0b4c8;
+  text-transform: uppercase;
+}
+
+.skill-runes-section, .synergy-section, .unlock-requirements {
+  margin-bottom: 20px;
+}
+
+.runes-list {
+  display: flex;
+  gap: 8px;
+}
+.rune-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(20, 30, 45, 0.8);
+  border: 1px solid rgba(100, 120, 150, 0.4);
+  border-radius: 50%;
+}
+.rune-icon.active {
+  border-color: #ff3366;
+  box-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
+}
+.rune-icon.locked {
+  opacity: 0.4;
+  background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(0,0,0,0.5) 4px, rgba(0,0,0,0.5) 8px);
+}
+
+.synergy-combo {
+  font-size: 13px;
+  color: #00c8ff;
+  background: rgba(0, 168, 255, 0.1);
+  padding: 8px;
+  border-radius: 4px;
+  border-left: 2px solid #00c8ff;
+}
+.synergy-combo span {
+  color: #ffaa00;
+  font-weight: bold;
+}
+
+.unlock-requirements ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.unlock-requirements li {
+  font-size: 12px;
+}
+.req-met { color: #00ff66; }
+.req-unmet { color: #ff3366; opacity: 0.8; }

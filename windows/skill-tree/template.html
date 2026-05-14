@@ -1,0 +1,212 @@
+<div class="skill-tree-container" data-export="skill-tree-full">
+  <!-- Top Header -->
+  <div class="skill-tree-header">
+    <div class="header-title">SYSTEM PROTOCOLS: SKILL NETWORKS</div>
+    <div class="header-tabs">
+      <div class="tab">OVERVIEW</div>
+      <div class="tab active">ACTIVE ABILITIES</div>
+      <div class="tab">PASSIVE TRAITS</div>
+      <div class="tab">SPECIALIZATIONS</div>
+      <div class="tab">COMBO SYNERGIES</div>
+    </div>
+    <button class="close-btn">✕</button>
+  </div>
+
+  <div class="skill-tree-body">
+    <!-- Left Sidebar -->
+    <div class="sidebar-left">
+      <div class="sidebar-section">
+        <div class="section-title">QUICK ACCESS SLOTS</div>
+        <div class="slot-grid">
+          <div class="skill-slot blue"></div>
+          <div class="skill-slot white"></div>
+          <div class="skill-slot orange"></div>
+          <div class="skill-slot empty"></div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-title">EQUIPPED ABILITIES</div>
+        <div class="slot-grid">
+          <div class="skill-slot blue"></div>
+          <div class="skill-slot orange"></div>
+          <div class="skill-slot white"></div>
+          <div class="skill-slot empty"></div>
+          <div class="skill-slot empty"></div>
+          <div class="skill-slot empty"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Central Skill Tree -->
+    <div class="central-tree" data-export="skill-tree-content">
+      <!-- Background Logos -->
+      <div class="bg-logo logo-bellato">BELLATO</div>
+      <div class="bg-logo logo-cora">CORA</div>
+
+      <!-- Connecting SVG Lines -->
+      <svg class="tree-connections" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <!-- Top Branch (Blue/Cyan) -->
+        <path d="M 100 300 L 250 150 L 450 150 L 750 246 L 900 300" class="line line-blue" />
+        <!-- Bottom Branch (Green) -->
+        <path d="M 100 300 L 250 450 L 450 450 L 750 348 L 900 300" class="line line-green" />
+        <!-- Middle-Right Branch (Purple/Pink) -->
+        <path d="M 450 300 L 600 300 L 750 246" class="line line-purple" />
+        <!-- Connections to Ultimate -->
+        <path d="M 750 246 L 900 300" class="line line-orange" />
+        <path d="M 750 348 L 900 300" class="line line-orange" />
+        <!-- Center initial path -->
+        <path d="M 100 300 L 300 300 L 450 300" class="line line-center" />
+      </svg>
+
+      <!-- Nodes -->
+      <!-- Start Node -->
+      <div class="tree-node node-start" style="left: 10%; top: 50%;">
+        <div class="node-label">BASE</div>
+        <div class="node-shape hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">1/1</div>
+      </div>
+
+      <!-- Top Branch (Blue/Cyan) -->
+      <div class="tree-node node-blue" style="left: 25%; top: 25%;">
+        <div class="node-label">ARMOR AUG</div>
+        <div class="node-shape circle">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">4/5</div>
+      </div>
+      <div class="tree-node node-blue active" style="left: 45%; top: 25%;">
+        <div class="node-label">ENERGY OVERCLOCK</div>
+        <div class="node-shape hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">5/5</div>
+      </div>
+
+      <!-- Center Path -->
+      <div class="tree-node node-center" style="left: 30%; top: 50%;">
+        <div class="node-label">CORE UPGRADE</div>
+        <div class="node-shape circle">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">3/3</div>
+      </div>
+      <div class="tree-node node-center" style="left: 45%; top: 50%;">
+        <div class="node-label">SYNTHESIS</div>
+        <div class="node-shape hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">2/5</div>
+      </div>
+
+      <!-- Bottom Branch (Green) -->
+      <div class="tree-node node-green" style="left: 25%; top: 75%;">
+        <div class="node-label">DEFENSIVER</div>
+        <div class="node-shape circle">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">5/5</div>
+      </div>
+      <div class="tree-node node-green active" style="left: 45%; top: 75%;">
+        <div class="node-label">TACTICAL DEPLOYMENT</div>
+        <div class="node-shape hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">4/5</div>
+      </div>
+
+      <!-- Middle-Right Branch (Purple/Pink) -->
+      <div class="tree-node node-purple" style="left: 60%; top: 50%;">
+        <div class="node-label">MECHA INTEGRATION</div>
+        <div class="node-shape hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">3/5</div>
+      </div>
+
+      <!-- Pre-Ultimate Nodes (Orange/Gold paths) -->
+      <div class="tree-node node-orange" style="left: 75%; top: 41%;">
+        <div class="node-label">PLASMA BARRAGE</div>
+        <div class="node-shape circle">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">4/5</div>
+      </div>
+      <div class="tree-node node-orange" style="left: 75%; top: 58%;">
+        <div class="node-label">SHIELD SURGE</div>
+        <div class="node-shape circle">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">1/5</div>
+      </div>
+
+      <!-- Ultimate Node (Far Right) -->
+      <div class="tree-node node-ultimate" style="left: 90%; top: 50%;">
+        <div class="node-label">ULTIMATE</div>
+        <div class="node-shape hex ultimate-hex">
+          <div class="node-icon"></div>
+        </div>
+        <div class="node-level">0/1</div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="sidebar-right">
+      <div class="section-title">SELECTED SKILL DETAILS</div>
+      <div class="skill-detail-card">
+        <div class="detail-header">
+          <div class="detail-icon orange"></div>
+          <div class="detail-info">
+            <div class="detail-name">PLASMA BARAGE</div>
+            <div class="detail-type">ACTIVE, RANGED</div>
+            <div class="detail-level">Level 4/5</div>
+          </div>
+        </div>
+        <div class="detail-desc">
+          Unleashes a devastating volley of superheated plasma projectiles, dealing significant localized area-of-effect damage.
+        </div>
+        <div class="detail-stats">
+          <div class="stat-row">
+            <span class="stat-label">Damage</span>
+            <span class="stat-value">100-4</span> <!-- Following the prompt specifically -->
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Cooldown</span>
+            <span class="stat-value">5s</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Energy Cost</span>
+            <span class="stat-value">20</span>
+          </div>
+        </div>
+
+        <div class="detail-requirements">
+          <div class="req-title">REQUIREMENTS</div>
+          <div class="req-bar-container">
+            <div class="req-label">Skill Points</div>
+            <div class="req-bar">
+              <div class="req-fill" style="width: 80%;"></div>
+            </div>
+            <div class="req-value">4/5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="skill-tree-footer">
+    <div class="points-display">
+      <div class="point-stat">
+        <span class="point-label">AVAILABLE SKILL POINTS</span>
+        <span class="point-val">0</span>
+      </div>
+      <div class="point-stat">
+        <span class="point-label">MAX SKILL POINTS</span>
+        <span class="point-val">0</span>
+      </div>
+    </div>
+    <button class="reset-btn">SKILL RESET</button>
+  </div>
+</div>

@@ -1,0 +1,253 @@
+.char-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 20, 25, 0.95);
+  border: 2px solid rgba(100, 150, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(50, 100, 200, 0.2);
+  overflow: hidden;
+}
+
+.char-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: linear-gradient(to right, rgba(20, 30, 40, 0.9), rgba(40, 60, 80, 0.9), rgba(20, 30, 40, 0.9));
+  border-bottom: 1px solid rgba(100, 150, 255, 0.3);
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.header-title {
+  color: #a0c0ff;
+  font-size: 14px;
+  text-shadow: 0 0 5px rgba(100, 150, 255, 0.5);
+}
+
+.icon-gears {
+  color: #888;
+  font-size: 16px;
+}
+
+.char-close-btn {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.char-close-btn:hover {
+  color: #fff;
+}
+
+.char-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(30, 40, 50, 0.8) 0%, rgba(10, 15, 20, 0.9) 70%);
+}
+
+.energy-platform {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(70deg);
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 150, 255, 0.6);
+  box-shadow: 0 0 30px rgba(0, 150, 255, 0.4), inset 0 0 20px rgba(0, 150, 255, 0.3);
+  background: radial-gradient(circle, rgba(0, 150, 255, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.character-model {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  background: url('../../assets/target_image.jpeg') center/cover no-repeat;
+  /* Mask out just the character roughly or use a generic silhouette for the emulator */
+  /* For this specific requirement, we can style it to look like a placeholder or use a gradient silhouette */
+  background: linear-gradient(to bottom, #555 10%, #333 40%, #222 90%);
+  border-radius: 20px;
+  opacity: 0.8;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.slots-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  z-index: 2;
+}
+
+.hex-slot {
+  width: 60px;
+  height: 68px;
+  background-color: rgba(20, 25, 30, 0.7);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  border: 1px solid #ffcc00; /* Yellow outline requested */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  text-align: center;
+  color: #ddd;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  /* Add pseudo-element to simulate the border for clip-path */
+  position: relative;
+}
+
+.hex-slot::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px; right: 2px; bottom: 2px;
+  background-color: rgba(30, 40, 50, 0.8);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  z-index: -1;
+}
+
+.hex-slot:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+}
+
+.hex-slot.empty {
+  border-color: rgba(100, 100, 100, 0.5);
+  box-shadow: none;
+}
+
+.char-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: rgba(10, 15, 20, 0.95);
+  border-top: 1px solid rgba(100, 150, 255, 0.2);
+}
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.game-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ddd;
+  letter-spacing: 1px;
+}
+
+.level-info {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.factions {
+  display: flex;
+  gap: 15px;
+}
+
+.faction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: #666;
+  opacity: 0.5;
+}
+
+.faction.active {
+  opacity: 1;
+  color: #fff;
+}
+
+.faction-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.faction-icon.accretia { background: rgba(200, 50, 50, 0.8); color: #fff; border: 1px solid #ff5555; }
+.faction-icon.cora { background: rgba(200, 150, 50, 0.8); color: #fff; border: 1px solid #ffcc00; }
+.faction-icon.bellato { background: rgba(50, 100, 200, 0.8); color: #fff; border: 1px solid #55aaff; }
+
+.footer-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 160px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+}
+
+.stat-label {
+  width: 60px;
+  color: #aaa;
+}
+
+.stat-value {
+  width: 45px;
+  text-align: right;
+  margin-right: 8px;
+  color: #ddd;
+}
+
+.bar-container {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+}
+
+.bar-fill.yellow { background: #ffcc00; box-shadow: 0 0 5px #ffcc00; }
+.bar-fill.yellow-green { background: #b0d000; box-shadow: 0 0 5px #b0d000; }
+.bar-fill.green { background: #00cc00; box-shadow: 0 0 5px #00cc00; }
+.bar-fill.blue { background: #0088ff; box-shadow: 0 0 5px #0088ff; }
+
+.search-icon {
+  font-size: 18px;
+  color: #888;
+  cursor: pointer;
+  padding-bottom: 5px;
+}
+
+.search-icon:hover {
+  color: #fff;
+}

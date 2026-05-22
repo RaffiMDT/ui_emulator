@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "character-rf2",
+      "name": "Character (RF2)",
+      "folder": "windows/character-rf2",
+      "defaultPosition": { "x": 300, "y": 50, "width": 900, "height": 750 },
+      "defaultOpen": false
     }
   ]
 }

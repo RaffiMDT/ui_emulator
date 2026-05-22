@@ -1,82 +1,97 @@
 <div class="char-container" data-export="char-full">
+
   <div class="char-header" data-export="char-header">
-    <span class="char-title" data-export="char-title">CHARACTER</span>
-    <div class="char-tab-row" data-export="char-tabs">
-      <button class="char-tab active">EQUIP</button>
-      <button class="char-tab">COSTUMES</button>
+    <div class="char-gear-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+      </svg>
     </div>
-    <button class="char-close" data-export="char-close" title="Close">✕</button>
+    <div class="char-title">ПЕРСОНАЖ / CHARACTER</div>
+    <button class="char-close" title="Close">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+      </svg>
+    </button>
   </div>
 
-  <div class="char-body">
-    <!-- Equipment area with silhouette -->
-    <div class="char-equip-area" data-export="char-equip">
-      <div class="char-silhouette" data-export="char-silhouette">
-        <svg viewBox="0 0 120 200" fill="none" stroke="rgba(0,229,255,0.08)" stroke-width="0.8">
-          <ellipse cx="60" cy="28" rx="16" ry="18"/>
-          <line x1="60" y1="46" x2="60" y2="120"/>
-          <line x1="60" y1="60" x2="30" y2="95"/>
-          <line x1="60" y1="60" x2="90" y2="95"/>
-          <line x1="60" y1="120" x2="38" y2="185"/>
-          <line x1="60" y1="120" x2="82" y2="185"/>
+  <div class="char-body" data-export="char-body">
+    <!-- Center Character Area -->
+    <div class="char-center">
+      <div class="char-platform"></div>
+      <div class="char-capsule"></div>
+    </div>
+
+    <!-- Left Slots -->
+    <div class="char-slots left-slots">
+      <div class="char-slot"><span>Helmet</span></div>
+      <div class="char-slot"><span>Pauldrons</span></div>
+      <div class="char-slot"><span>Gauntlet</span></div>
+      <div class="char-slot"><span>Leg plates</span></div>
+      <div class="char-slot"><span>Main boots</span></div>
+      <div class="char-slot empty"></div>
+    </div>
+
+    <!-- Right Slots -->
+    <div class="char-slots right-slots">
+      <div class="char-slot"><span>Utility belt</span></div>
+      <div class="char-slot"><span>Main weapon</span></div>
+      <div class="char-slot"><span>Melee weapon</span></div>
+      <div class="char-slot"><span>First ring</span></div>
+      <div class="char-slot"><span>Second ring</span></div>
+      <div class="char-slot"><span>Alt boots</span></div>
+    </div>
+  </div>
+
+  <div class="char-footer" data-export="char-footer">
+    <div class="footer-left">
+      <div class="game-title">RF ONLINE 2</div>
+      <div class="char-info">УРОВЕНЬ 25 / КОРА</div>
+      <div class="factions">
+        <div class="faction">
+          <div class="faction-icon accretia">A</div>
+          <span>Accretia</span>
+        </div>
+        <div class="faction">
+          <div class="faction-icon cora active">C</div>
+          <span class="active-text">Cora</span>
+        </div>
+        <div class="faction">
+          <div class="faction-icon bellato">B</div>
+          <span>Bellato</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <div class="stats-grid">
+        <div class="stat-row">
+          <span class="stat-label">АТАКА:</span>
+          <span class="stat-value">46/120</span>
+          <div class="stat-bar-bg"><div class="stat-bar-fill attack"></div></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">ЗАЩИТА:</span>
+          <span class="stat-value">130/190</span>
+          <div class="stat-bar-bg"><div class="stat-bar-fill defense"></div></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">ОЗ:</span>
+          <span class="stat-value">198/210</span>
+          <div class="stat-bar-bg"><div class="stat-bar-fill hp"></div></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">ОМ:</span>
+          <span class="stat-value">95/105</span>
+          <div class="stat-bar-bg"><div class="stat-bar-fill mp"></div></div>
+        </div>
+      </div>
+      <div class="search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" fill="#6bc2ff" stroke="#a080ff" stroke-width="2"/>
+          <line x1="16" y1="16" x2="21" y2="21" stroke="#a080ff" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </div>
-
-      <!-- Left slots -->
-      <div class="eq-slot eq-head" title="Head"><span>HEAD</span></div>
-      <div class="eq-slot eq-chest" title="Chest"><span>CHEST</span></div>
-      <div class="eq-slot eq-legs" title="Legs"><span>LEGS</span></div>
-      <div class="eq-slot eq-shoes" title="Shoes"><span>SHOES</span></div>
-      <div class="eq-slot eq-cloak" title="Cloak"><span>CLOAK</span></div>
-      <div class="eq-slot eq-glove" title="Gloves"><span>GLOVE</span></div>
-
-      <!-- Right slots -->
-      <div class="eq-slot eq-weapon" title="Weapon"><span>WEAPON</span></div>
-      <div class="eq-slot eq-shield" title="Shield"><span>SHIELD</span></div>
-      <div class="eq-slot eq-ring1" title="Ring 1"><span>RING</span></div>
-      <div class="eq-slot eq-ring2" title="Ring 2"><span>RING</span></div>
-      <div class="eq-slot eq-amu1" title="Amulet 1"><span>AMU</span></div>
-      <div class="eq-slot eq-amu2" title="Amulet 2"><span>AMU</span></div>
-    </div>
-
-    <!-- Stats grid -->
-    <div class="char-stats" data-export="char-stats">
-      <div class="stat-box" data-export="char-stat-atk">
-        <span class="stat-label">ATTACK</span><span class="stat-val">2,450</span>
-      </div>
-      <div class="stat-box" data-export="char-stat-def">
-        <span class="stat-label">DEFENSE</span><span class="stat-val">1,820</span>
-      </div>
-      <div class="stat-box" data-export="char-stat-range">
-        <span class="stat-label">RANGE</span><span class="stat-val">180</span>
-      </div>
-      <div class="stat-box" data-export="char-stat-hp">
-        <span class="stat-label">MAX HP</span><span class="stat-val">15,200</span>
-      </div>
-    </div>
-
-    <!-- Mastery bars -->
-    <div class="char-mastery" data-export="char-mastery">
-      <div class="mastery-row" data-export="char-mastery-melee">
-        <span class="mastery-label">MELEE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:92%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-range">
-        <span class="mastery-label">RANGE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:78%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-def">
-        <span class="mastery-label">DEFENSE</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:85%"></div></div>
-        <span class="mastery-rank">GM</span>
-      </div>
-      <div class="mastery-row" data-export="char-mastery-shield">
-        <span class="mastery-label">SHIELD</span>
-        <div class="mastery-track"><div class="mastery-fill" style="width:60%"></div></div>
-        <span class="mastery-rank">PT</span>
-      </div>
     </div>
   </div>
+
 </div>

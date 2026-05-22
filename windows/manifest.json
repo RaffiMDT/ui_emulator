@@ -69,6 +69,13 @@
       "folder": "windows/example-window",
       "defaultPosition": { "x": 200, "y": 150, "width": 380, "height": 320 },
       "defaultOpen": false
+    },
+    {
+      "id": "character-management",
+      "name": "Character Management",
+      "folder": "windows/character-management",
+      "defaultPosition": { "x": 100, "y": 50, "width": 600, "height": 800 },
+      "defaultOpen": false
     }
   ]
 }
